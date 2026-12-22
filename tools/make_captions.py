@@ -53,7 +53,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Poppins,{a.size},&H00FFFFFF,&H00FFFFFF,&H00221D1D,&H64000000,-1,0,0,0,100,100,0,0,1,{round(a.size * 0.085)},4,5,65,120,0,1
-Style: Label,Poppins,58,&H00FFFFFF,&H00FFFFFF,&HC8221D1D,&H00000000,-1,0,0,0,100,100,2,0,3,18,0,5,65,120,0,1
+Style: Label,Poppins,84,&H00FFFFFF,&H00FFFFFF,&H28221D1D,&H00000000,-1,0,0,0,100,100,2,0,3,18,0,5,65,120,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

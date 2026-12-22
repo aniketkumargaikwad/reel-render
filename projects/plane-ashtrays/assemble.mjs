@@ -19,7 +19,9 @@ for (let i = 1; i <= Number(frames.at(-1).slice(0, 4)); i++) if (!frames.include
 if (missing.length) throw new Error(`missing frames: ${missing.slice(0, 10).join(', ')}${missing.length > 10 ? '...' : ''}`);
 fs.mkdirSync(path.join(dir, 'out'), { recursive: true });
 const out = path.join('out', opt('--out', draft ? 'plane-ashtrays-draft.mp4' : 'plane-ashtrays.mp4'));
-const vf = ['scale=1080:1920:flags=lanczos', 'subtitles=captions.ass:fontsdir=../../coded-short/assets/fonts',
+// lift the storm shot (15) so the aircraft reads between lightning flashes
+const [s0, s1] = JSON.parse(fs.readFileSync(path.join(dir, 'shots.json'), 'utf8'))['15'].map((t) => Math.round(t * 30));
+const vf = ['scale=1080:1920:flags=lanczos', `eq=gamma=1.55:contrast=1.06:saturation=1.08:enable='between(n,${s0},${s1 - 1})'`, 'subtitles=captions.ass:fontsdir=../../coded-short/assets/fonts',
   'scale=out_color_matrix=bt709:out_range=tv', 'format=yuv420p',
   'setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv'].join(',');
 const args = ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', '30', '-i', `${fdir}/%04d.${ext}`, '-i', 'audio/mix.wav',
