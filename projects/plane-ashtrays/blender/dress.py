@@ -235,6 +235,18 @@ box('door_label', (0.15, 0.003, 0.034), (-0.12, -0.5165, 1.035), M('label_k', '#
 box('door_hook', (0.03, 0.05, 0.05), (0.12, -0.50, 1.44), steel, LAV, bevel=0.01)
 box('door_coat', (0.17, 0.05, 0.42), (0.12, -0.485, 1.21), pattern('coat', '#3d6b8e', '#4f86ad', 'twill', 30), LAV, bevel=0.024, seg=4)
 
+# the galley corridor outside the bathroom door (seen when the crew arrives) and a floor under the cutaway shots
+COR = coll('CORRIDOR', LAV); cw = M('cor_wall', '#c9a878', rough=0.5, var=0.12, panels=(0.55, 0.9, '#7a5f45'))
+box('cor_floor', (7, 7, 0.06), (0, 0, -0.045), pattern('cor_carpet', '#33406e', '#3f5190', 'checker', 9), COR, bevel=0)
+box('cor_back', (0.06, 3.0, 2.5), (1.35, -2.06, 1.25), cw, COR, bevel=0); box('cor_ceil', (3.2, 3.0, 0.05), (0.2, -2.06, 2.28), M('cor_ceil', '#e8dcc6', rough=0.6), COR, bevel=0)
+for k in range(6):
+    cyl(f'cor_curt{k}', 0.05, 0.06, 1.95, (1.22, -0.72 - k * 0.075, 1.05), bpy.data.materials['curtain'], COR, seg=14)
+for r_ in range(3):
+    for c_ in range(3):
+        box(f'cor_box{r_}{c_}', (0.06, 0.24, 0.30), (1.30, -1.36 - c_ * 0.26, 0.62 + r_ * 0.33), bpy.data.materials['galley_box'], COR, bevel=0.012); box(f'cor_lat{r_}{c_}', (0.02, 0.10, 0.02), (1.262, -1.36 - c_ * 0.26, 0.69 + r_ * 0.33), bpy.data.materials['latch_red'], COR, bevel=0.004)
+box('cor_strip', (1.6, 0.05, 0.02), (0.3, -1.1, 2.245), emit_mat('cor_strip', '#ffdca6', 9), COR, bevel=0)
+area_light('cor_light', (0.3, -1.0, 2.2), (0, 0, 0), 1.2, 26, '#ffd29a', COR, size_y=0.4)
+
 # ------------------------------------------------------------------ MEETING ROOM: blinds with sun stripes, papers, mugs, pinned wall
 for k in range(15):
     box(f'slat{k}', (4.2, 0.07, 0.008), (MX, 2.90, 0.80 + k * 0.115), M('slat', '#e8dcc6', rough=0.6), MEET, bevel=0.002, rot=(math.radians(32), 0, 0))
@@ -248,6 +260,21 @@ for k, (x, y, c) in enumerate([(-0.75, 0.75, '#d8443a'), (0.35, 0.72, '#2f9e8f')
 for k in range(9):
     x, z = -3.0 + (k % 3) * 0.42 if k < 6 else 2.6 + (k % 3) * 0.3, 1.2 + (k // 3 % 2) * 0.5
     box(f'pin{k}', (0.30, 0.008, 0.38), (MX + x, 2.975, z), M(f'pin{k}', ['#fff3d0', '#d8ecff', '#ffd9cc'][k % 3], rough=0.9), MEET, bevel=0.002, rot=(0, rnd.uniform(-0.06, 0.06), 0))
+drop('plant')                      # a real plant instead of a green ball
+for k in range(26):
+    a, t_ = k * 2.4, 0.25 + (k % 5) * 0.13
+    sphere(f'leaf{k}', 0.19, (MX + 3.0 + math.cos(a) * 0.23, 2.5 + math.sin(a) * 0.23, 0.55 + (k / 26) * 0.75), M('leaf_a' if k % 3 else 'leaf_b', '#3f8f4e' if k % 3 else '#6fb35a', rough=0.5), MEET, scale=(1.25, 0.42, 0.10), seg=16).rotation_euler = (0, -t_ - 0.3, a)
+wood2 = M('shelf_wood', '#8a5a36', rough=0.45, var=0.2, vscale=4)     # shelves of binders on the wall behind Dot
+for z in (0.55, 1.0, 1.45, 1.9):
+    box(f'shelf{z}', (0.26, 2.5, 0.035), (MX + 3.34, 0.9, z), wood2, MEET, bevel=0.005)
+    y = -0.28
+    while y < 2.05:
+        w_, h_ = rnd.uniform(0.035, 0.085), rnd.uniform(0.24, 0.36)
+        if rnd.random() < 0.86:
+            c_ = rnd.choice(['#c0503e', '#2f7f86', '#d99a2b', '#3f5fa8', '#e9e0cc', '#6b8f3f', '#7a4a8e']); box(f'binder{z}_{y:.2f}', (0.19, w_, h_), (MX + 3.32, y, z + 0.018 + h_ / 2), M('bk' + c_, c_, rough=0.6), MEET, bevel=0.006); box(f'blabel{z}_{y:.2f}', (0.004, w_ * 0.6, 0.06), (MX + 3.223, y, z + h_ * 0.62), M('label_w', '#fff7ec'), MEET, bevel=0)
+        y += w_ + 0.006
+for y in (-0.36, 2.16):
+    box(f'shelfside{y}', (0.28, 0.035, 1.75), (MX + 3.34, y, 1.2), wood2, MEET, bevel=0.005)
 cyl('lamp_cord', 0.006, 0.006, 0.7, (MX, 0.4, 2.65), dark, MEET, seg=8); cyl('lamp_shade', 0.30, 0.09, 0.20, (MX, 0.4, 2.24), M('lampshade', '#2f9e8f', rough=0.4), MEET, seg=36); sphere('lamp_bulb', 0.055, (MX, 0.4, 2.14), emit_mat('bulb', '#ffe2a8', 26), MEET, seg=18)
 point_light('lamp_pt', (MX, 0.4, 2.06), 60, '#ffd08a', 0.08, MEET)
 

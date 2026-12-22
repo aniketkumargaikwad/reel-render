@@ -51,10 +51,18 @@ def only_local_probes():
         o.hide_render = abs(o.matrix_world.translation.x - cx) > 30
 
 
+CARDS = [o for o in bpy.data.collections['CHARACTERS'].all_objects] if 'CHARACTERS' in bpy.data.collections else []
+
+
 def render_frame(f, path):
     scene.frame_set(f)
     apply_volume(f)
     only_local_probes()
+    # Cycles' persistent data shows a card's image as magenta on the first frame it appears, so start
+    # from a clean session whenever the set of visible cards changes (every cut).
+    now = tuple(o.name for o in CARDS if not o.hide_render)
+    scene.render.use_persistent_data = now == render_frame.seen
+    render_frame.seen = now
     scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
     # Card image sequences pile up in RAM frame after frame (5.5 GB after 31 frames): free them.
@@ -62,6 +70,8 @@ def render_frame(f, path):
         if img.source in ('SEQUENCE', 'MOVIE', 'FILE') and img.has_data:
             img.buffers_free()
 
+
+render_frame.seen = None
 
 if mode == 'list':        # list <f1,f2,...> <pct> <samples> <outdir>: numbered JPEGs, used by the GitHub workflow
     scene.render.resolution_percentage = int(args[2]); scene.cycles.samples = int(args[3])

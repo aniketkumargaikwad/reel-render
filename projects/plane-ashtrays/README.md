@@ -48,4 +48,4 @@ Order: `build_sets.py` -> `dress.py` (ink lines, props, clouds, sky) -> `shots.p
 - Characters: `sprites/paint.js` (shading, fabrics, rim light), `cast.js` (one wardrobe per role), `draw.js` (pose, face, props, fire, smoke). Check sheet: `node sprites/sheet.mjs cast|hank|fx`.
 - Local frames: `blender -b film.blend -P render_film.py -- list 95,215 50 12 check/x`
 - Cloud frames: `gh workflow run render.yml -f frames=1-305 -f shards=10 -f pct=67 -f samples=24`, then `gh run download`.
-- Render frames in order. Jumping between distant frames in one run can show a character card as magenta.
+- `render_film.py` restarts the Cycles session whenever the visible characters change; without that, the first frame after a cut shows a magenta card.
