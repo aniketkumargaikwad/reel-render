@@ -365,21 +365,24 @@ ACT = {
 }
 ACT.update({'p7': ACT['p1'], 'p8': ACT['p5'], 'p9': [(0, {'expr': 'happy', 'armR': [1.5, 0.9], 'armL': [0.4, 1.2], 'pupil': [10, 0], 'tilt': 0.03}), (0.7, {'expr': 'proud', 'armR': [1.1, 1.4]}), (1.5, {'expr': 'happy', 'armR': [1.7, 0.7], 'tilt': -0.03}), (2.3, {'expr': 'amused'})],
             'p10': [(0, {'expr': 'happy', 'squash': 1.0, 'armL': [2.0, 0.6], 'armR': [2.0, 0.6], 'pupil': [-10, 0]}), (0.35, {'squash': 1.03}), (0.7, {'squash': 0.97, 'armL': [1.5, 1.0]}), (1.05, {'squash': 1.03, 'pupil': [10, 0]}), (1.4, {'squash': 0.97}), (2.2, {'squash': 1.03})],
-            'p11': [(0, {'expr': 'sideeye', 'pupil': [14, 0], 'crossed': True, 'tilt': 0.02}), (1.4, {'expr': 'angry', 'pupil': [14, 2]}), (2.2, {'expr': 'sideeye'})], 'p12': [(0, {'expr': 'sleep', 'tilt': -0.08}), (1.5, {'tilt': -0.13, 'squash': 1.02})]})
+            'p11': [(0, {'expr': 'sideeye', 'pupil': [14, 0], 'crossed': True, 'tilt': 0.02}), (1.4, {'expr': 'serious', 'pupil': [14, 2]}), (2.2, {'expr': 'sideeye'})], 'p12': [(0, {'expr': 'sleep', 'tilt': -0.08}), (1.5, {'tilt': -0.13, 'squash': 1.02})]})
 for v in variants:
     act = ACT[v]; first = {'seated': True, **act[0][1]}
     base = {'expr': 'calm', 'pupil': [0, 0], 'tilt': 0, 'squash': 1}
     first = {**base, **first}
     card(f'pass_{v}', v, (0.0, END), (0, 0, -50), [(-1, first)] + [(t, p) for t, p in act[1:]] + [(3.0, first)], loop=90)
+SEATED = {}
 if MODE == 'build':
-    k = 0
     for n in range(18, 30):
         for sx in SEAT_X:
             if (n == 23 and sx == -0.5) or (19 <= n <= 22 and sx in (-0.5, -0.965)):
                 continue   # Hank's seat and the sight line to it
             if R.random() < 0.10 or (n in (20, 21) and sx in (-0.5, -0.965)):
                 continue
-            v = variants[(SEAT_X.index(sx) * 5 + n * 7 + (n // 3)) % 12]; k += 1
+            ix = SEAT_X.index(sx)      # the least-used face that nobody within two rows or seats is wearing
+            near = {q for (m, j), q in SEATED.items() if abs(m - n) <= 2 and abs(j - ix) <= 2}
+            v = min((q for q in variants if q not in near), key=lambda q: (sum(1 for w_ in SEATED.values() if w_ == q), (variants.index(q) * 7 + n * 5 + ix) % 12), default=variants[(n + ix) % 12])
+            SEATED[(n, ix)] = v
             src = obj(f'pass_{v}')
             o = src.copy(); o.data = src.data; o.animation_data_clear(); o.name = f'pax_{n}_{sx}'
             o.location = (CX + sx, ROWY(n) - 0.02, 0.0); CHARS.objects.link(o)
@@ -394,6 +397,7 @@ if MODE == 'build':
 
 # ------------------------------------------------------------------ objects hidden per shot
 DOOR = ['lav_door', 'door_lock', 'door_handle', 'ashtray_housing', 'ashtray_inner', 'ashtray_lid', 'door_sticker']
+DOOR += [o.name for o in bpy.data.objects if o.name.startswith(('door_upper', 'door_p', 'door_screw', 'door_label', 'door_hook', 'door_coat')) and o.name not in DOOR]
 CABINET = ['cabinet_front', 'cabinet_body', 'flap_hinged']
 door_out_shots = [6, 8, 13, 20]
 xray_shots = [11, 12, 13, 29]
@@ -401,6 +405,10 @@ for name in DOOR:
     hide_in(obj(name), W_ranges(*door_out_shots))
 for name in CABINET:
     hide_in(obj(name), W_ranges(*xray_shots))
+for o in list(bpy.data.objects):           # the toilet stood between the camera and the bin
+    if o.name.startswith('toilet') or o.name.startswith('kick'):
+        hide_in(o, W_ranges(11, 29))
+hide_in(extra[1], W_ranges(12, 27))          # the back of the side-wall sign covered Hank
 
 # ================================================================== SHOTS
 # 1  macro on the door ashtray under the NO SMOKING sticker; the lid flips open on "ashtrays"

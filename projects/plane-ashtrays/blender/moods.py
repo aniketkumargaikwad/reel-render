@@ -90,6 +90,10 @@ for n, (t0, t1) in SH.items():
     for tree_, sock, v in ((_m['cumulus'].node_tree, _m['cumulus'].node_tree.nodes['VOL'].inputs['Emission Color'], hexc(hz_)), (_m['livery2'].node_tree, _m['livery2'].node_tree.nodes['WINGLOW'].inputs[1], wg_), (_m['stratus'].node_tree, _m['stratus'].node_tree.nodes['STRATUS'].inputs[7], (*sr_, 1))):
         sock.default_value = v; sock.keyframe_insert('default_value', frame=f); _ids.add(tree_)
 _bo.data.energy = 900
+bin_key = _al('bin_key', (-0.05, -0.30, 1.05), (0, 0, 0), 0.25, 0.0, '#ffd2a0', PROPS, shadow=True); bin_key.rotation_euler = (Vector((0.2, 0.33, 0.5)) - Vector(bin_key.location)).to_track_quat('-Z', 'Y').to_euler()
+for n in SH:
+    _k(bin_key.data, 'energy', {11: 9.0, 29: 3.5}.get(n, 0.0), F(SH[n][0]))
+_ids.add(bin_key.data)
 _constant(_ids)
 # lightning over the storm shot
 t15 = SH[15][0]

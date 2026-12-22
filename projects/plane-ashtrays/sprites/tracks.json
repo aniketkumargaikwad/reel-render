@@ -763,7 +763,7 @@
 [
 43,
 {
-"expr": "angry",
+"expr": "serious",
 "pupil": [
 14,
 2
@@ -792,7 +792,7 @@
 ]
 ],
 "still": false,
-"hash": "ee1bbaec847e"
+"hash": "81b85660fc57"
 },
 {
 "id": "pass_p12",

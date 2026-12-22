@@ -220,6 +220,15 @@ for k in range(7):
     s_ = sphere(f'drop{k}', 0.006 + rnd.random() * 0.006, (-0.30 + rnd.random() * 0.5, 0.14 + rnd.random() * 0.08, 0.853), M('water', '#d8f0ff', rough=0.05, coat=1), LAV, seg=10, scale=(1, 1, 0.35))
 cyl('roll', 0.055, 0.055, 0.10, (0.462, -0.02, 0.78), bpy.data.materials['paper'], LAV, seg=28, rot=(0, PI / 2, 0)); cyl('roll_c', 0.018, 0.018, 0.102, (0.461, -0.02, 0.78), M('cardboard', '#a9794a', rough=0.9), LAV, seg=18, rot=(0, PI / 2, 0)); box('roll_t', (0.09, 0.004, 0.16), (0.462, -0.074, 0.70), bpy.data.materials['paper'], LAV, bevel=0)
 box('scrap', (0.10, 0.08, 0.01), (-0.2, -0.12, 0.01), bpy.data.materials['paper'], LAV, bevel=0.003, rot=(0.1, 0.05, 0.7)); sphere('scrap2', 0.032, (0.02, -0.28, 0.03), bpy.data.materials['paper'], LAV, seg=10)
+# paper towels: creased, folded sheets instead of smooth balls
+cre = bpy.data.textures.new('crease', 'VORONOI'); cre.noise_scale = 0.045; cre.distance_metric = 'DISTANCE'
+for o in list(O):
+    if o.name.startswith('towel') and o.name[5:].isdigit():
+        t = bmesh.new(); bmesh.ops.create_icosphere(t, subdivisions=4, radius=0.050 + rnd.random() * 0.018)
+        for v_ in t.verts: v_.co = Vector((v_.co.x * rnd.uniform(.97, 1.03), v_.co.y, v_.co.z * 0.82))
+        o.data = bpy.data.meshes.new(o.name + '_c'); t.to_mesh(o.data); t.free(); o.data.materials.append(bpy.data.materials['paper']); o.modifiers.clear(); o.scale = (1, 1, 1); o.location = (0.2 + (o.location.x - 0.2) * 0.72, 0.33 + (o.location.y - 0.33) * 0.55, max(o.location.z, 0.30)); o.rotation_euler = [rnd.random() * 6 for _ in range(3)]
+        d_ = o.modifiers.new('crease', 'DISPLACE'); d_.texture = cre; d_.strength = 0.055; d_.mid_level = 0.45; d_.texture_coords = 'GLOBAL'; e_ = o.modifiers.new('fold', 'DECIMATE'); e_.ratio = 0.16
+        for p_ in o.data.polygons: p_.use_smooth = False
 box('kick', (1.0, 0.012, 0.09), (0, 0.105, 0.045), M('kick', '#3a3d4a', rough=0.5), LAV, bevel=0.003)
 for z in (0.10, 1.045):            # wainscot rails along the side walls
     for s in (-1, 1):
