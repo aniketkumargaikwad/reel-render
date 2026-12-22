@@ -97,7 +97,7 @@ function hold(S, x, y, ang, item, s) {
     g.save(); g.translate(x, y); g.rotate(s * -0.45);
     part(S, rr(-6, -60, 12, 56, 4), { fill: '#fbf7ee', lw: 5, soft: 4, grain: 0, inner: (q) => { q.fillStyle = '#d9913c'; q.fillRect(-6, -22, 12, 20); q.fillStyle = '#8a8390'; q.fillRect(-6, -60, 12, 7); } });
     if (p.smoke > 0 || p.seated) glow(g, 0, -60, 26, '#ff6a1c', 0.7 + 0.3 * Math.sin(t * 5)), (g.fillStyle = '#ff7a2a'), g.beginPath(), g.arc(0, -61, 6, 0, 7), g.fill();
-    g.restore(); if (p.smoke > 0) wisp(S, x + s * 24, y - 66, p.smoke);
+    g.restore(); if (p.smoke > 0) wisp(S, x - s * 27, y - 62, p.smoke);
   } else if (item === 'lighter') {
     part(S, rr(x - 13, y - 48, 27, 48, 6), { fill: '#d8323a', lw: 6, soft: 7, gloss: 0.5, grain: 0 }); part(S, rr(x - 12, y - 61, 25, 15, 3), { fill: '#c9cfda', lw: 5, soft: 4, grain: 0 });
     if (p.flame > 0) {
@@ -178,8 +178,8 @@ function mouthCig(S) {
   part(S, rr(0, -6, 62, 12, 4), { fill: '#fbf7ee', lw: 5, soft: 4, grain: 0, inner: (q) => { q.fillStyle = '#d9913c'; q.fillRect(0, -6, 19, 12); } }); glow(g, 63, 0, 28, '#ff6a1c', 0.7 + 0.3 * Math.sin(t * 5)); g.fillStyle = '#ff7a2a'; g.beginPath(); g.arc(63, 0, 6.5, 0, 7); g.fill(); g.restore(); wisp(S, x + 66, y - 8, S.p.smoke);
 }
 function wisp(S, x, y, k) {
-  const { g, t } = S; g.save(); g.lineCap = 'round'; g.filter = 'blur(2.5px)';
-  for (let i = 0; i < 3; i++) { let px = x, py = y; for (let s = 0.04; s <= 1; s += 0.04) { const nx = x + Math.sin(s * 7 - t * 3 + i * 1.9) * 23 * s + i * 7 * s, ny = y - s * 190; g.globalAlpha = Math.min(1, k) * 0.55 * (1 - s); g.strokeStyle = i ? '#cfc9e4' : '#ffffff'; g.lineWidth = 6 + s * 15; g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke(); px = nx; py = ny; } }
+  const { g, t } = S, rise = Math.max(30, Math.min(190, y - 16)); g.save(); g.lineCap = 'round'; g.filter = 'blur(2.5px)';
+  for (let i = 0; i < 3; i++) { let px = x, py = y; for (let s = 0.04; s <= 1; s += 0.04) { const nx = x + Math.sin(s * 7 - t * 3 + i * 1.9) * 23 * s + i * 7 * s, ny = y - s * rise; g.globalAlpha = Math.min(1, k) * 0.55 * (1 - s); g.strokeStyle = i ? '#cfc9e4' : '#ffffff'; g.lineWidth = 6 + s * 15; g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke(); px = nx; py = ny; } }
   g.restore();
 }
 
