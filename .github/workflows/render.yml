@@ -31,7 +31,7 @@ jobs:
   render:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy: { fail-fast: false, matrix: { frames: '${{ fromJson(needs.plan.outputs.matrix) }}' } }
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +43,7 @@ jobs:
       - name: Blender and system libraries
         run: |
           (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1) > /tmp/apt.log 2>&1 &
-          [ -f ~/blender.tar.xz ] || curl -fsSL -o ~/blender.tar.xz "https://download.blender.org/release/Blender5.3/$BLENDER.tar.xz"
+          [ -f ~/blender.tar.xz ] || curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors -o ~/blender.tar.xz "https://download.blender.org/release/Blender5.3/$BLENDER.tar.xz"
           echo "$BLENDER_SHA  $HOME/blender.tar.xz" | sha256sum -c -
           mkdir -p ~/b && tar -xf ~/blender.tar.xz -C ~/b --strip-components=1
           wait
