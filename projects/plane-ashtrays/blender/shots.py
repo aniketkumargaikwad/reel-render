@@ -490,11 +490,12 @@ card('hank_s07', 'hank', 7, (0.15, -0.12, 0.0), [(-1, {'expr': 'relaxed', 'smoke
 
 # 8  panic: the camera whips around Hank
 t0, t1 = SH[8]
+# three quick swings while pushing in; the arc stays inside the doorway so the walls always fill the frame
 orbit = []
-for i in range(6):
-    a = math.radians(-150 + i * 22)
-    orbit.append((t0 + (t1 - t0) * i / 5, (1.55 * math.cos(a), 1.55 * math.sin(a), 1.45), (0, 0, 1.25)))
-shot(8, (orbit[0][1], orbit[0][2]), (orbit[-1][1], orbit[-1][2]), lens=(24, 24), fstop=(2.8, 2.8), mids=[(t, l, k, 24) for t, l, k in orbit[1:-1]])
+for i, (deg, rad, hgt) in enumerate([(-103, 1.52, 1.50), (-78, 1.44, 1.38), (-101, 1.36, 1.46), (-79, 1.26, 1.34), (-98, 1.16, 1.42), (-88, 1.02, 1.32)]):
+    a = math.radians(deg)
+    orbit.append((t0 + (t1 - t0) * i / 5, (rad * math.cos(a), rad * math.sin(a), hgt), (0, 0, 1.24)))
+shot(8, (orbit[0][1], orbit[0][2]), (orbit[-1][1], orbit[-1][2]), lens=(26, 26), fstop=(3.5, 3.5), mids=[(t, l, k, 26) for t, l, k in orbit[1:-1]], roll=(0.07, -0.05))
 pk = [(-1, {'expr': 'panic', 'sweat': 1.0, 'smoke': 1.0, 'armL': [2.4, 0.5], 'armR': [2.6, 0.3]})]
 for i in range(8):
     tm = t0 + 0.28 * (i + 1)
