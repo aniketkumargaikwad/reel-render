@@ -12,7 +12,7 @@ narrator + music bed + effects. Built with Blender 5.3 (EEVEE, raytraced, baked 
 | 32 shots, camera, props, character tracks | `blender/shots.py` -> `blender/film.blend`, `sprites/tracks.json`, `shots.json` |
 | Characters and 2D effects | `sprites/draw.js`, rendered by `sprites/render.mjs` -> `sprites/out/` |
 | Sound (56 synthesized effects + pizzicato score, -14 LUFS) | `make-audio.mjs` -> `audio/mix.wav` |
-| Captions + labels | `tools/make_captions.py` -> `captions.ass` |
+| Captions + labels | `tools/make_captions.py vo/take2.json captions.ass --labels labels.json --size 118 --words 2 --chars 12 --y 1180` |
 | Final export | `assemble.mjs` -> `out/plane-ashtrays.mp4` |
 
 ## Rebuild (from the project root)

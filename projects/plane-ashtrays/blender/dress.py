@@ -232,8 +232,8 @@ for k, (x, z) in enumerate([(-0.185, 1.162), (-0.055, 1.162), (-0.185, 1.078), (
     y = -0.481 if k < 4 else -0.511
     cyl(f'door_screw{k}', 0.0052, 0.0052, 0.004, (x, y, z), bpy.data.materials['steel_dark'], LAV, seg=14, rot=(PI / 2, 0, 0))
 box('door_label', (0.15, 0.003, 0.034), (-0.12, -0.5165, 1.035), M('label_k', '#262a38', rough=0.4), LAV, bevel=0.003); text('door_label_t', 'ASHTRAY', 0.022, (-0.12, -0.5135, 1.035), (PI / 2, 0, PI), M('label_w', '#fff7ec'), LAV)
-box('door_hook', (0.03, 0.05, 0.05), (0.12, -0.50, 1.44), steel, LAV, bevel=0.01)
-box('door_coat', (0.17, 0.05, 0.42), (0.12, -0.485, 1.21), pattern('coat', '#3d6b8e', '#4f86ad', 'twill', 30), LAV, bevel=0.024, seg=4)
+box('door_hook', (0.001, 0.001, 0.001), (0.12, -0.50, 1.44), steel, LAV, bevel=0.01)
+box('door_coat', (0.001, 0.001, 0.001), (0.12, -0.485, 1.21), pattern('coat', '#3d6b8e', '#4f86ad', 'twill', 30), LAV, bevel=0.024, seg=4)
 
 # the galley corridor outside the bathroom door (seen when the crew arrives) and a floor under the cutaway shots
 COR = coll('CORRIDOR', LAV); cw = M('cor_wall', '#c9a878', rough=0.5, var=0.12, panels=(0.55, 0.9, '#7a5f45'))
@@ -308,17 +308,7 @@ for ang in range(0, 360, 9):       # towers on the skyline
     d = rnd.uniform(330, 420); cloud(math.cos(math.radians(ang)) * d, math.sin(math.radians(ang)) * d, -46, rnd.uniform(5, 9), rnd.uniform(0.7, 1.35))
 for k in range(7):                 # near wisps sliding past the wing
     cloud(rnd.choice([-1, 1]) * rnd.uniform(26, 60), rnd.uniform(-60, 60), rnd.uniform(-17, -9), rnd.uniform(0.7, 1.2), 0.5)
-# aircraft life: lit cabin windows, stripe, beacon and wing lights, engine fans
-winlit = emit_mat('pwin_lit', '#ffd98f', 1.6)
-for o in O:
-    if o.name.startswith('pwin'):
-        o.data.materials.clear(); o.data.materials.append(winlit if rnd.random() < 0.8 else bpy.data.materials['win_dark'])
-for nm, loc, c in [('nav_r', (17.5, -6.0, 1.45), '#ff3a30'), ('nav_g', (-17.5, -6.0, 1.45), '#3aff7a'), ('beacon', (0, -2, 2.05), '#ff4a30')]:
-    sphere(nm, 0.17, (SX + loc[0], loc[1], loc[2]), emit_mat('em_' + nm, c, 40), SKY, seg=14)
-for s in (-1, 1):
-    for k in range(12):
-        box(f'blade{s}_{k}', (0.10, 0.05, 0.62), (SX + s * 5.8 + math.sin(k * PI / 6) * 0.42, 5.66, -1.25 + math.cos(k * PI / 6) * 0.42), M('blade', '#70788a', rough=0.35, metal=0.8), SKY, bevel=0.01, rot=(0.5, k * PI / 6, 0))
-    cyl(f'spinner{s}', 0.22, 0.03, 0.35, (SX + s * 5.8, 5.8, -1.25), M('spinner', '#f3f3f6', rough=0.3), SKY, seg=24, rot=(-PI / 2, 0, 0))
+exec(open(os.path.join(HERE, 'plane.py'), encoding='utf-8').read())
 moon_m = emit_mat('moon', '#f3f1ff', 3.2); mo = sphere('moon', 26, (SX + 120, -520, 175), moon_m, SKY, seg=40)
 N, L = nodes(moon_m); vz = N.new('ShaderNodeTexVoronoi'); vz.inputs['Scale'].default_value = 0.09; tc = N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Object'], vz.inputs['Vector']); rr = N.new('ShaderNodeValToRGB'); rr.color_ramp.elements[0].color = hexc('#b9b6dc'); rr.color_ramp.elements[1].color = hexc('#fffef6'); rr.color_ramp.elements[1].position = 0.45; L.new(vz.outputs['Distance'], rr.inputs['Fac']); L.new(rr.outputs['Color'], N['Emission'].inputs['Color'])
 
@@ -331,26 +321,30 @@ def ramp(stops):
         e.new(pos).color = hexc(c)
     m_ = N.new('ShaderNodeMapRange'); m_.inputs['From Min'].default_value = -0.12; m_.inputs['From Max'].default_value = 0.62; L.new(sep.outputs['Z'], m_.inputs['Value']); L.new(m_.outputs[0], r.inputs['Fac']); return r
 day = ramp([(0, '#ffd9a0'), (0.16, '#ffe9c4'), (0.30, '#a8d6f5'), (0.6, '#4d9be6'), (1, '#1f5fc0')]); ngt = ramp([(0, '#5a4f9a'), (0.17, '#3c3f86'), (0.45, '#1a2050'), (1, '#090c26')]); stm = ramp([(0, '#6d6a86'), (0.2, '#4b4d6c'), (0.6, '#2c2e48'), (1, '#191a2e')])
+cmp_ = N.new('ShaderNodeMapping'); cmp_.inputs['Scale'].default_value = (1.2, 5.0, 9.0); cmp_.inputs['Rotation'].default_value = (0, 0, 0.5); L.new(tc.outputs['Generated'], cmp_.inputs['Vector'])
+ci = N.new('ShaderNodeTexNoise'); ci.inputs['Scale'].default_value = 1.6; ci.inputs['Detail'].default_value = 9; ci.inputs['Distortion'].default_value = 0.7; L.new(cmp_.outputs[0], ci.inputs['Vector'])
+cr = N.new('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = 0.50; cr.inputs['From Max'].default_value = 0.78; cr.inputs['To Max'].default_value = 0.62; L.new(ci.outputs['Fac'], cr.inputs['Value'])
+dayc = N.new('ShaderNodeMix'); dayc.data_type = 'RGBA'; dayc.inputs[7].default_value = hexc('#fff3e6'); L.new(cr.outputs[0], dayc.inputs[0]); L.new(day.outputs[0], dayc.inputs[6])
 st = N.new('ShaderNodeTexVoronoi'); st.inputs['Scale'].default_value = 95; L.new(tc.outputs['Generated'], st.inputs['Vector']); sr = N.new('ShaderNodeMapRange'); sr.inputs['From Min'].default_value = 0.075; sr.inputs['From Max'].default_value = 0.02; sr.inputs['To Max'].default_value = 1.6; L.new(st.outputs['Distance'], sr.inputs['Value'])
 stars = N.new('ShaderNodeMix'); stars.data_type = 'RGBA'; stars.blend_type = 'ADD'; stars.inputs[0].default_value = 1; L.new(ngt.outputs[0], stars.inputs[6]); L.new(sr.outputs[0], stars.inputs[7])
 def fac(name):
     v = N.new('ShaderNodeValue'); v.name = name; v.outputs[0].default_value = 0; return v
-m1 = N.new('ShaderNodeMix'); m1.data_type = 'RGBA'; L.new(fac('NIGHT').outputs[0], m1.inputs[0]); L.new(day.outputs[0], m1.inputs[6]); L.new(stars.outputs[2], m1.inputs[7])
+m1 = N.new('ShaderNodeMix'); m1.data_type = 'RGBA'; L.new(fac('NIGHT').outputs[0], m1.inputs[0]); L.new(dayc.outputs[2], m1.inputs[6]); L.new(stars.outputs[2], m1.inputs[7])
 m2 = N.new('ShaderNodeMix'); m2.data_type = 'RGBA'; L.new(fac('STORM').outputs[0], m2.inputs[0]); L.new(m1.outputs[2], m2.inputs[6]); L.new(stm.outputs[0], m2.inputs[7])
 cam, amb = N.new('ShaderNodeBackground'), N.new('ShaderNodeBackground'); L.new(m2.outputs[2], cam.inputs[0]); L.new(m2.outputs[2], amb.inputs[0]); L.new(fac('AMBIENT').outputs[0], amb.inputs[1])
 lp, mx = N.new('ShaderNodeLightPath'), N.new('ShaderNodeMixShader'); L.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); L.new(amb.outputs[0], mx.inputs[1]); L.new(cam.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0])
 
 # ------------------------------------------------------------------ painted surfaces and ink outlines
 bpy.data.materials['sign_white'].node_tree.nodes['Emission'].inputs['Strength'].default_value = 2.2
-NOPAINT = ('steel', 'steel_dark', 'mirror', 'black_gloss', 'cumulus', 'water', 'blueprint', 'livery')
+NOPAINT = ('steel', 'steel_dark', 'mirror', 'black_gloss', 'cumulus', 'water', 'blueprint', 'livery', 'livery2', 'fin_art', 'stratus', 'leading_edge', 'fan_ti', 'hot_steel')
 for m in bpy.data.materials:
     if m.use_nodes and m.name not in NOPAINT and not m.name.startswith('nosmoke') and not m.name.startswith('belt'):
         paint(m)
 inkm = bpy.data.materials.new('INK'); inkm.use_nodes = True; N, L = nodes(inkm); N.remove(N['Principled BSDF'])
 g_, t_, e_, x_ = N.new('ShaderNodeNewGeometry'), N.new('ShaderNodeBsdfTransparent'), N.new('ShaderNodeEmission'), N.new('ShaderNodeMixShader'); e_.inputs[0].default_value = hexc('#1f1420'); e_.inputs[1].default_value = 1
 L.new(g_.outputs['Backfacing'], x_.inputs[0]); L.new(t_.outputs[0], x_.inputs[1]); L.new(e_.outputs[0], x_.inputs[2]); L.new(x_.outputs[0], N['Material Output'].inputs['Surface'])
-SKIP = ('lav_room', 'meet_room', 'fuselage_in', 'cabin_floor', 'mirror', 'window', 'uplight', 'cove', 'cloud', 'moon', 'nav_', 'beacon', 'pwin', 'rear_wall', 'newsline', 'fire_vol', 'smoke_vol', 'spray_vol', 'path', 'towel', 'drop', 'mood', 'lav_ceiling', 'sheet', 'blade', 'nosmoke', 'smoke_led', 'psu_', 'row23', 'seat_track', 'flap', 'partition')
-thick = {'LAV': 0.0022, 'CABIN': 0.0042, 'MEETING': 0.0045, 'SKY': 0.055}
+SKIP = ('lav_room', 'meet_room', 'fuselage_in', 'cabin_floor', 'mirror', 'window', 'uplight', 'cove', 'cloud', 'moon', 'nav_', 'beacon', 'taillight', 'stratus', 'fan', 'gap', 'nacline', 'track', 'antenna', 'nacband', 'duct', 'core', 'rear_wall', 'newsline', 'fire_vol', 'smoke_vol', 'spray_vol', 'path', 'towel', 'drop', 'mood', 'lav_ceiling', 'sheet', 'blade', 'nosmoke', 'smoke_led', 'psu_', 'row23', 'seat_track', 'flap', 'partition')
+thick = {'LAV': 0.0022, 'CABIN': 0.0042, 'MEETING': 0.0045, 'SKY': 0.028}
 def outline(o, th):
     h = o.copy(); h.name = 'ink_' + o.name; h.data = o.data.copy() if len(o.data.materials) == 0 else o.data
     for c_ in o.users_collection: c_.objects.link(h)
@@ -367,7 +361,7 @@ print('ink outlines', n)
 
 # ------------------------------------------------------------------ Cycles
 r = scene.render; r.engine = 'CYCLES'; c = scene.cycles; c.device = 'CPU'; c.samples = 40; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
-c.max_bounces = 5; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transparent_max_bounces = 24; c.sample_clamp_indirect = 4; c.caustics_reflective = c.caustics_refractive = False; c.use_light_tree = True; c.blur_glossy = 1.0
+c.max_bounces = 6; c.volume_bounces = 4; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transparent_max_bounces = 24; c.sample_clamp_indirect = 4; c.caustics_reflective = c.caustics_refractive = False; c.use_light_tree = True; c.blur_glossy = 1.0
 r.use_persistent_data = True; r.use_motion_blur = False
 scene.view_settings.look = 'None'
 try:

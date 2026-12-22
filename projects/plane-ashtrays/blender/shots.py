@@ -353,7 +353,7 @@ CX, MX, SX = 60.0, 120.0, 1000.0
 ROWY = lambda n: (23 - n) * 0.82
 SEAT_X = [-1.43, -0.965, -0.5, 0.5, 0.965, 1.43]
 CABIN_SHOTS = [SH[3], SH[4], SH[5], SH[14], SH[21], SH[30], SH[31], SH[32]]
-variants = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']
+variants = [f'p{k}' for k in range(1, 13)]
 # every passenger type is busy with something: 3-second loops
 ACT = {
     'p1': [(0, {'expr': 'serious', 'armR': [0.75, 2.0], 'handR': 'phone', 'armL': [0.4, 1.4], 'pupil': [7, 6]}), (1.2, {'pupil': [9, 9], 'tilt': 0.02}), (2.0, {'expr': 'confused', 'pupil': [7, 2]})],
@@ -363,6 +363,9 @@ ACT = {
     'p5': [(0, {'expr': 'calm', 'armL': [0.5, 1.7], 'armR': [0.5, 1.7], 'handL': 'book', 'pupil': [-6, 9]}), (1.6, {'pupil': [6, 9]}), (2.2, {'expr': 'amused'})],
     'p6': [(0, {'expr': 'sleep', 'tilt': 0.05, 'armL': [0.35, 1.3], 'armR': [0.35, 1.3], 'squash': 1.0}), (1.5, {'tilt': 0.11, 'squash': 1.02})],
 }
+ACT.update({'p7': ACT['p1'], 'p8': ACT['p5'], 'p9': [(0, {'expr': 'happy', 'armR': [1.5, 0.9], 'armL': [0.4, 1.2], 'pupil': [10, 0], 'tilt': 0.03}), (0.7, {'expr': 'proud', 'armR': [1.1, 1.4]}), (1.5, {'expr': 'happy', 'armR': [1.7, 0.7], 'tilt': -0.03}), (2.3, {'expr': 'amused'})],
+            'p10': [(0, {'expr': 'happy', 'squash': 1.0, 'armL': [2.0, 0.6], 'armR': [2.0, 0.6], 'pupil': [-10, 0]}), (0.35, {'squash': 1.03}), (0.7, {'squash': 0.97, 'armL': [1.5, 1.0]}), (1.05, {'squash': 1.03, 'pupil': [10, 0]}), (1.4, {'squash': 0.97}), (2.2, {'squash': 1.03})],
+            'p11': [(0, {'expr': 'sideeye', 'pupil': [14, 0], 'crossed': True, 'tilt': 0.02}), (1.4, {'expr': 'angry', 'pupil': [14, 2]}), (2.2, {'expr': 'sideeye'})], 'p12': [(0, {'expr': 'sleep', 'tilt': -0.08}), (1.5, {'tilt': -0.13, 'squash': 1.02})]})
 for v in variants:
     act = ACT[v]; first = {'seated': True, **act[0][1]}
     base = {'expr': 'calm', 'pupil': [0, 0], 'tilt': 0, 'squash': 1}
@@ -376,7 +379,7 @@ if MODE == 'build':
                 continue   # Hank's seat and the sight line to it
             if R.random() < 0.10 or (n in (20, 21) and sx in (-0.5, -0.965)):
                 continue
-            v = variants[(SEAT_X.index(sx) + n * 5 + (n % 2)) % 6]; k += 1
+            v = variants[(SEAT_X.index(sx) * 5 + n * 7 + (n // 3)) % 12]; k += 1
             src = obj(f'pass_{v}')
             o = src.copy(); o.data = src.data; o.animation_data_clear(); o.name = f'pax_{n}_{sx}'
             o.location = (CX + sx, ROWY(n) - 0.02, 0.0); CHARS.objects.link(o)
@@ -404,8 +407,18 @@ for name in CABINET:
 shot(1, ((0.02, 0.50, 1.36), (0.02, -0.5, 1.19)), ((-0.02, 0.06, 1.25), (-0.10, -0.5, 1.19)), lens=(25, 40), fstop=(4.0, 2.8),
      mids=[(W(0, 'need') - 0.05, (0.0, 0.44, 1.34), (0.0, -0.5, 1.19), 27)])
 _a = W(0, 'ashtrays')
-card('hank_s01', 'hank', 1, (0.21, -0.30, 0.0), [(-1, {'expr': 'smug', 'pupil': [0, 2], 'armL': [0.35, 0.3], 'armR': [0.5, 0.5]}), (0.55, {'expr': 'sideeye', 'pupil': [13, 5]}),
-                                                 (_a - 0.15, {'expr': 'sideeye', 'pupil': [15, 6]}), (_a + 0.15, {'expr': 'shock', 'pupil': [12, 6], 'tilt': -0.05, 'squash': 1.04}), (_a + 0.6, {'expr': 'confused', 'squash': 1.0})], shadow=False)
+# he is already up to something on frame 1: puff, swagger, spots the sign, jumps, hides it, whistles, then ducks out
+_NC = {'handR': None, 'smoke': 0.0}
+card('hank_s01', 'hank', 1, (0.21, -0.30, 0.0), [
+    (-1, {'expr': 'proud', 'pupil': [0, 0], 'armR': [1.25, 1.75], 'handR': 'cigarette', 'smoke': 1.0, 'armL': [0.9, 1.7], 'tilt': -0.10, 'squash': 0.93}),
+    (0.10, {'tilt': 0.05, 'squash': 1.03, 'armR': [1.05, 2.15]}), (0.22, {'expr': 'relaxed', 'squash': 0.99, 'tilt': 0.02}), (0.38, {'expr': 'smug', 'pupil': [2, -2], 'tilt': -0.05, 'armR': [1.35, 1.45]}),
+    (0.52, {'expr': 'sideeye', 'pupil': [15, -4], 'tilt': 0.02, 'squash': 0.97}), (0.64, {'expr': 'sideeye', 'pupil': [16, -6], 'squash': 0.90}),
+    (0.72, {'expr': 'shock', 'pupil': [15, -6], 'squash': 1.035, 'tilt': -0.13, 'armL': [2.3, 0.5], 'armR': [1.9, 0.9], 'sweat': 1.0}), (0.84, {'squash': 1.02, 'tilt': -0.09}),
+    (0.98, {'expr': 'panic', 'pupil': [-8, 0], 'tilt': 0.07, 'squash': 0.97, 'armR': [0.9, 0.4]}), (1.10, {**_NC, 'armR': [0.15, -0.5], 'armL': [0.4, 0.5], 'pupil': [8, 0], 'tilt': -0.04}),
+    (1.24, {'expr': 'innocent', 'pupil': [-2, -12], 'notes': 1.0, 'squash': 1.03, 'tilt': 0.05, 'sweat': 0.5}), (1.50, {'tilt': -0.05, 'squash': 0.98}), (1.76, {'tilt': 0.05, 'squash': 1.02}),
+    (_a - 0.20, {'expr': 'sideeye', 'pupil': [15, 8], 'notes': 0.0, 'tilt': 0.02, 'squash': 0.95}), (_a + 0.10, {'expr': 'sideeye', 'squash': 0.92}),
+    (_a + 0.18, {'expr': 'shock', 'pupil': [14, 8], 'tilt': -0.12, 'squash': 1.035, 'armL': [2.2, 0.4], 'armR': [2.0, 0.6]}), (_a + 0.34, {'squash': 1.0})],
+    moves=[(0.0, (0.25, -0.30, -0.03)), (0.12, (0.20, -0.30, 0.0)), (0.66, (0.20, -0.30, 0.0)), (0.76, (0.235, -0.30, 0.085)), (0.90, (0.225, -0.30, 0.0)), (_a + 0.12, (0.21, -0.30, 0.0)), (_a + 0.22, (0.25, -0.30, 0.075)), (_a + 0.36, (0.27, -0.30, 0.0)), (_a + 0.62, (0.62, -0.30, -0.06))], shadow=False)
 if MODE == 'build':
     obj('hank_s01').visible_shadow = False      # his flat card threw a ruler-straight edge across the door
 lid = obj('ashtray_lid')

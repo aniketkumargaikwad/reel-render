@@ -22,6 +22,8 @@ def ts(t: float) -> str:
 def groups(words, max_words=3, max_chars=16):
     out, cur = [], []
     for w in words:
+        if cur and len(" ".join(x["w"] for x in cur + [w])) > max_chars + 1:
+            out.append(cur); cur = []
         cur.append(w)
         text = " ".join(x["w"] for x in cur)
         if len(cur) >= max_words or len(text) >= max_chars or re.search(r"[.,?!;:]$", w["w"]):
@@ -36,6 +38,9 @@ def main() -> None:
     ap.add_argument("vo"); ap.add_argument("out")
     ap.add_argument("--labels")
     ap.add_argument("--y", type=int, default=1190)
+    ap.add_argument("--size", type=int, default=88)
+    ap.add_argument("--words", type=int, default=3)
+    ap.add_argument("--chars", type=int, default=16)
     a = ap.parse_args()
     vo = json.loads(Path(a.vo).read_text(encoding="utf-8"))
     head = f"""[Script Info]
@@ -47,7 +52,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Poppins,88,&H00FFFFFF,&H00FFFFFF,&H00221D1D,&H64000000,-1,0,0,0,100,100,0,0,1,7,4,5,65,120,0,1
+Style: Cap,Poppins,{a.size},&H00FFFFFF,&H00FFFFFF,&H00221D1D,&H64000000,-1,0,0,0,100,100,0,0,1,{round(a.size * 0.085)},4,5,65,120,0,1
 Style: Label,Poppins,58,&H00FFFFFF,&H00FFFFFF,&HC8221D1D,&H00000000,-1,0,0,0,100,100,2,0,3,18,0,5,65,120,0,1
 
 [Events]
@@ -56,7 +61,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines = []
     sents = vo["sentences"]
     for si, s in enumerate(sents):
-        gs = groups(s["words"])
+        gs = groups(s["words"], a.words, a.chars)
         nxt_sent = sents[si + 1]["words"][0]["s"] if si + 1 < len(sents) else None
         for gi, g in enumerate(gs):
             start = g[0]["s"]
@@ -67,7 +72,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 if nxt_sent is not None:
                     end = min(end, nxt_sent)
             text = " ".join(w["w"] for w in g).replace("{", "(").replace("}", ")")
-            pop = r"{\pos(512,%d)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}" % a.y
+            fit = min(1.0, 13.2 * 118 / (max(len(text), 1) * a.size))      # very long words shrink to the safe width
+            pop = (r"{\fs%d}" % round(a.size * fit) if fit < 1 else "") + r"{\pos(512,%d)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}" % a.y
             lines.append(f"Dialogue: 1,{ts(start)},{ts(end)},Cap,,0,0,0,,{pop}{text}")
     if a.labels:
         for lb in json.loads(Path(a.labels).read_text(encoding="utf-8")):

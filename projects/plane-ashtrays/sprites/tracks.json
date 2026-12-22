@@ -424,6 +424,421 @@
 "hash": "88501944ac65"
 },
 {
+"id": "pass_p7",
+"kind": "p7",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "serious",
+"pupil": [
+7,
+6
+],
+"tilt": 0,
+"squash": 1,
+"seated": true,
+"armR": [
+0.75,
+2.0
+],
+"handR": "phone",
+"armL": [
+0.4,
+1.4
+]
+}
+],
+[
+37,
+{
+"pupil": [
+9,
+9
+],
+"tilt": 0.02
+}
+],
+[
+61,
+{
+"expr": "confused",
+"pupil": [
+7,
+2
+]
+}
+],
+[
+91,
+{
+"expr": "serious",
+"pupil": [
+7,
+6
+],
+"tilt": 0,
+"squash": 1,
+"seated": true,
+"armR": [
+0.75,
+2.0
+],
+"handR": "phone",
+"armL": [
+0.4,
+1.4
+]
+}
+]
+],
+"still": false,
+"hash": "1e85b5758537"
+},
+{
+"id": "pass_p8",
+"kind": "p8",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "calm",
+"pupil": [
+-6,
+9
+],
+"tilt": 0,
+"squash": 1,
+"seated": true,
+"armL": [
+0.5,
+1.7
+],
+"armR": [
+0.5,
+1.7
+],
+"handL": "book"
+}
+],
+[
+49,
+{
+"pupil": [
+6,
+9
+]
+}
+],
+[
+67,
+{
+"expr": "amused"
+}
+],
+[
+91,
+{
+"expr": "calm",
+"pupil": [
+-6,
+9
+],
+"tilt": 0,
+"squash": 1,
+"seated": true,
+"armL": [
+0.5,
+1.7
+],
+"armR": [
+0.5,
+1.7
+],
+"handL": "book"
+}
+]
+],
+"still": false,
+"hash": "137671d12c4f"
+},
+{
+"id": "pass_p9",
+"kind": "p9",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "happy",
+"pupil": [
+10,
+0
+],
+"tilt": 0.03,
+"squash": 1,
+"seated": true,
+"armR": [
+1.5,
+0.9
+],
+"armL": [
+0.4,
+1.2
+]
+}
+],
+[
+22,
+{
+"expr": "proud",
+"armR": [
+1.1,
+1.4
+]
+}
+],
+[
+46,
+{
+"expr": "happy",
+"armR": [
+1.7,
+0.7
+],
+"tilt": -0.03
+}
+],
+[
+70,
+{
+"expr": "amused"
+}
+],
+[
+91,
+{
+"expr": "happy",
+"pupil": [
+10,
+0
+],
+"tilt": 0.03,
+"squash": 1,
+"seated": true,
+"armR": [
+1.5,
+0.9
+],
+"armL": [
+0.4,
+1.2
+]
+}
+]
+],
+"still": false,
+"hash": "9d699245d08d"
+},
+{
+"id": "pass_p10",
+"kind": "p10",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "happy",
+"pupil": [
+-10,
+0
+],
+"tilt": 0,
+"squash": 1.0,
+"seated": true,
+"armL": [
+2.0,
+0.6
+],
+"armR": [
+2.0,
+0.6
+]
+}
+],
+[
+11,
+{
+"squash": 1.03
+}
+],
+[
+22,
+{
+"squash": 0.97,
+"armL": [
+1.5,
+1.0
+]
+}
+],
+[
+33,
+{
+"squash": 1.03,
+"pupil": [
+10,
+0
+]
+}
+],
+[
+43,
+{
+"squash": 0.97
+}
+],
+[
+67,
+{
+"squash": 1.03
+}
+],
+[
+91,
+{
+"expr": "happy",
+"pupil": [
+-10,
+0
+],
+"tilt": 0,
+"squash": 1.0,
+"seated": true,
+"armL": [
+2.0,
+0.6
+],
+"armR": [
+2.0,
+0.6
+]
+}
+]
+],
+"still": false,
+"hash": "8ef01000fa7b"
+},
+{
+"id": "pass_p11",
+"kind": "p11",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "sideeye",
+"pupil": [
+14,
+0
+],
+"tilt": 0.02,
+"squash": 1,
+"seated": true,
+"crossed": true
+}
+],
+[
+43,
+{
+"expr": "angry",
+"pupil": [
+14,
+2
+]
+}
+],
+[
+67,
+{
+"expr": "sideeye"
+}
+],
+[
+91,
+{
+"expr": "sideeye",
+"pupil": [
+14,
+0
+],
+"tilt": 0.02,
+"squash": 1,
+"seated": true,
+"crossed": true
+}
+]
+],
+"still": false,
+"hash": "ee1bbaec847e"
+},
+{
+"id": "pass_p12",
+"kind": "p12",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "sleep",
+"pupil": [
+0,
+0
+],
+"tilt": -0.08,
+"squash": 1,
+"seated": true
+}
+],
+[
+46,
+{
+"tilt": -0.13,
+"squash": 1.02
+}
+],
+[
+91,
+{
+"expr": "sleep",
+"pupil": [
+0,
+0
+],
+"tilt": -0.08,
+"squash": 1,
+"seated": true
+}
+]
+],
+"still": false,
+"hash": "92313694c5e0"
+},
+{
 "id": "hank_s01",
 "kind": "hank",
 "f0": 1,
@@ -433,18 +848,56 @@
 1,
 {
 "light": "lav",
-"expr": "smug",
+"expr": "proud",
 "pupil": [
 0,
-2
-],
-"armL": [
-0.35,
-0.3
+0
 ],
 "armR": [
-0.5,
-0.5
+1.25,
+1.75
+],
+"handR": "cigarette",
+"smoke": 1.0,
+"armL": [
+0.9,
+1.7
+],
+"tilt": -0.1,
+"squash": 0.93
+}
+],
+[
+4,
+{
+"tilt": 0.05,
+"squash": 1.03,
+"armR": [
+1.05,
+2.15
+]
+}
+],
+[
+8,
+{
+"expr": "relaxed",
+"squash": 0.99,
+"tilt": 0.02
+}
+],
+[
+12,
+{
+"expr": "smug",
+"pupil": [
+2,
+-2
+],
+"tilt": -0.05,
+"armR": [
+1.35,
+1.45
 ]
 }
 ],
@@ -453,43 +906,165 @@
 {
 "expr": "sideeye",
 "pupil": [
-13,
-5
+15,
+-4
+],
+"tilt": 0.02,
+"squash": 0.97
+}
+],
+[
+20,
+{
+"expr": "sideeye",
+"pupil": [
+16,
+-6
+],
+"squash": 0.9
+}
+],
+[
+23,
+{
+"expr": "shock",
+"pupil": [
+15,
+-6
+],
+"squash": 1.035,
+"tilt": -0.13,
+"armL": [
+2.3,
+0.5
+],
+"armR": [
+1.9,
+0.9
+],
+"sweat": 1.0
+}
+],
+[
+26,
+{
+"squash": 1.02,
+"tilt": -0.09
+}
+],
+[
+30,
+{
+"expr": "panic",
+"pupil": [
+-8,
+0
+],
+"tilt": 0.07,
+"squash": 0.97,
+"armR": [
+0.9,
+0.4
 ]
 }
 ],
 [
-55,
+34,
+{
+"handR": null,
+"smoke": 0.0,
+"armR": [
+0.15,
+-0.5
+],
+"armL": [
+0.4,
+0.5
+],
+"pupil": [
+8,
+0
+],
+"tilt": -0.04
+}
+],
+[
+38,
+{
+"expr": "innocent",
+"pupil": [
+-2,
+-12
+],
+"notes": 1.0,
+"squash": 1.03,
+"tilt": 0.05,
+"sweat": 0.5
+}
+],
+[
+46,
+{
+"tilt": -0.05,
+"squash": 0.98
+}
+],
+[
+54,
+{
+"tilt": 0.05,
+"squash": 1.02
+}
+],
+[
+53,
 {
 "expr": "sideeye",
 "pupil": [
 15,
-6
+8
+],
+"notes": 0.0,
+"tilt": 0.02,
+"squash": 0.95
+}
+],
+[
+62,
+{
+"expr": "sideeye",
+"squash": 0.92
+}
+],
+[
+65,
+{
+"expr": "shock",
+"pupil": [
+14,
+8
+],
+"tilt": -0.12,
+"squash": 1.035,
+"armL": [
+2.2,
+0.4
+],
+"armR": [
+2.0,
+0.6
 ]
 }
 ],
 [
-64,
+69,
 {
-"expr": "shock",
-"pupil": [
-12,
-6
-],
-"tilt": -0.05,
-"squash": 1.04
-}
-],
-[
-77,
-{
-"expr": "confused",
 "squash": 1.0
 }
 ]
 ],
 "still": false,
-"hash": "10fb89f6c121"
+"hash": "3fd6a393466d"
 },
 {
 "id": "hank_s03",

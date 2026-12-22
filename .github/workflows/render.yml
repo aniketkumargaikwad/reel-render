@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       frames: { description: 'Range (1-305) or list (80,130,205)', required: true, default: '80,130,205,280' }
-      shards: { description: 'Machines to split a range over (max 20)', default: '4' }
+      shards: { description: 'Machines to split a range over (20 run at once, the rest wait)', default: '4' }
       pct: { description: 'Size in percent of 1080x1920', default: '50' }
       samples: { description: 'Cycles samples', default: '24' }
 permissions: { contents: read }
@@ -22,7 +22,7 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, re
-          spec, n = os.environ['FRAMES'], max(1, min(20, int(os.environ['SHARDS'])))
+          spec, n = os.environ['FRAMES'], max(1, min(120, int(os.environ['SHARDS'])))
           assert re.fullmatch(r'[0-9,\-]+', spec)
           fr = [f for part in spec.split(',') for f in range(int(part.split('-')[0]), int(part.split('-')[-1]) + 1)]
           size = -(-len(fr) // n)
@@ -31,7 +31,7 @@ jobs:
   render:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 170
     strategy: { fail-fast: false, matrix: { frames: '${{ fromJson(needs.plan.outputs.matrix) }}' } }
     steps:
       - uses: actions/checkout@v4

@@ -232,6 +232,40 @@ export const CAST = {
     body(S) { part(S, torso(556, 64), { fill: '#3f8f5c', tex: tex.knit(16, 0.42), inner: (g) => { chin(g, S); wrinkles(556, 64)(g); } }); part(S, rr(CX - 44, 288, 88, 40, 17), { fill: '#4aa56b', tex: tex.knit(9, 0.4), lw: 7, soft: 9, inner: chin }); },
     hair(S) { hairCap(S, '#b4482a', [[106, 12], [84, -36], [40, -70], [0, -80], [-40, -70], [-84, -36], [-106, 12]], { side: 20 }); }, face(S) { freckles(S); blush(S, 0.5); lashes(S); },
   },
+  p7: { // consultant: sleek black bob, plum suit, gold hoops
+    low: 556, w: 62,
+    body(S) { const x = CX + tw(S); part(S, torso(556, 62), { fill: '#7a3b78', tex: tex.pin('#ffd7f4', 17), inner: (g) => { chin(g, S); wrinkles(556, 62)(g); } }); shirtV(S, '#fff4e6', 92, 28); lapels(S, '#8d4a8a', x, 398, 32); line(S, [[x, 398], [x, 552]], 6); button(S, x + 11, 428, 7); },
+    back(S) { part(S, path((p) => { const { hx, hy, R } = S; p.moveTo(hx - R - 12, hy - 20); p.quadraticCurveTo(hx - R - 22, hy + 80, hx - R + 6, hy + 92); p.lineTo(hx + R - 6, hy + 92); p.quadraticCurveTo(hx + R + 22, hy + 80, hx + R + 12, hy - 20); p.closePath(); }), { fill: '#1f1b2a', lw: 9, soft: 14, rim: 0.8 }); },
+    hair(S) { hairCap(S, '#1f1b2a', [[108, 30], [98, -26], [60, -42], [0, -46], [-60, -42], [-98, -26], [-108, 30]], { side: 44 }); }, face(S) { blush(S, 0.4); lashes(S); }, extra(S) { for (const s of [-1, 1]) button(S, S.hx + s * (S.R + 2), S.hy + 58, 9, '#f0c65a'); },
+  },
+  p8: { // grandfather: bald crown, white side hair, burgundy cardigan, bow tie
+    low: 560, w: 74,
+    body(S) { const x = CX + tw(S); part(S, torso(560, 74), { fill: '#8c2f3b', tex: tex.knit(12, 0.36), inner: (g) => { const v = poly([[x - 34, 288], [x, 452], [x + 34, 288]]); g.fillStyle = '#f4efe2'; g.fill(v); g.strokeStyle = INK; g.lineWidth = 6; g.stroke(v); g.beginPath(); g.moveTo(x, 452); g.lineTo(x, 560); g.stroke(); chin(g, S); wrinkles(560, 74)(g); } }); for (const s of [-1, 1]) part(S, poly([[x, 330], [x + s * 30, 314], [x + s * 30, 348]]), { fill: '#e0a83c', lw: 6, soft: 5 }); button(S, x, 331, 7, '#c98a24'); for (const y of [470, 506]) button(S, x + 13, y, 6.5, '#e6d3a8'); },
+    hair(S) { for (const s of [-1, 1]) for (const [dy, r] of [[-26, 19], [4, 21], [32, 17]]) part(S, ell(S.hx + s * (S.R + 3), S.hy + dy, r, r), { fill: '#eceaf2', lw: 7, soft: 7 }); }, face(S) { moustache(S, '#eceaf2', 32); }, extra(S) { glasses(S, 27, '#8a6a3a', 5); },
+  },
+  p9: { // chatty red-lipstick blonde in a polka coral blouse
+    low: 556, w: 64,
+    back(S) { for (const s of [-1, 1]) for (const [dx, dy, r] of [[96, 34, 36], [92, 78, 34], [104, -8, 32]]) part(S, ell(S.hx + s * dx, S.hy + dy, r, r), { fill: '#e6b450', lw: 8, soft: 11 }); },
+    body(S) { part(S, torso(556, 64), { fill: '#ef7a5e', inner: (g) => { g.fillStyle = 'rgba(255,244,226,.92)'; for (let k = 0; k < 40; k++) { g.beginPath(); g.arc(176 + (k % 7) * 27 + (Math.floor(k / 7) % 2) * 13, 330 + Math.floor(k / 7) * 40, 6, 0, 7); g.fill(); } chin(g, S); wrinkles(556, 64)(g); } }); const x = CX + tw(S); for (let k = -3; k <= 3; k++) button(S, x + k * 11, 332 - k * k * 2, 6, '#3fb0a0'); },
+    hair(S) { hairCap(S, '#e6b450', [[106, 6], [90, -34], [58, -40], [22, -66], [-24, -50], [-70, -56], [-96, -22], [-106, 6]], { side: 16, top: 20 }); }, face(S) { blush(S, 0.7); lashes(S); },
+  },
+  p10: { // excited kid: green cap, gap-year energy, dinosaur tee
+    low: 540, w: 60,
+    body(S) { const x = CX + tw(S); part(S, torso(540, 60), { fill: '#f2c23e', inner: (g) => { g.fillStyle = '#2f8f5a'; g.strokeStyle = INK; g.lineWidth = 5; const d = path((p) => { p.moveTo(x - 38, 470); p.quadraticCurveTo(x - 30, 420, x, 418); p.lineTo(x + 8, 392); p.quadraticCurveTo(x + 40, 384, x + 42, 404); p.lineTo(x + 24, 414); p.quadraticCurveTo(x + 34, 452, x + 22, 472); p.closePath(); }); g.fill(d); g.stroke(d); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 24, 399, 4, 0, 7); g.fill(); chin(g, S); wrinkles(540, 60)(g); } }); },
+    hair(S) { hairCap(S, '#7a4a24', [[106, 14], [92, -14], [60, -34], [20, -28], [-20, -36], [-62, -26], [-94, -12], [-106, 14]], { side: 24 }); }, face(S) { freckles(S); blush(S, 0.8); },
+    hat(S) { const { hx, hy, R } = S, y = hy - 52, d = S.turn * 20; hatShade(S, y + 6); part(S, path((p) => { p.moveTo(hx - R - 2, y); p.bezierCurveTo(hx - R, y - 76, hx - 54, y - 92, hx, y - 92); p.bezierCurveTo(hx + 54, y - 92, hx + R, y - 76, hx + R + 2, y); p.closePath(); }), { fill: '#2f8f5a', lw: 9, gloss: 0.2, inner: (g) => { g.strokeStyle = 'rgba(10,40,20,.6)'; g.lineWidth = 4; for (const s of [-1, 0, 1]) { g.beginPath(); g.moveTo(hx + s * 60, y); g.quadraticCurveTo(hx + s * 46, y - 66, hx, y - 92); g.stroke(); } } }); part(S, path((p) => { p.moveTo(hx + d - 74, y + 2); p.quadraticCurveTo(hx + d, y - 16, hx + d + 74, y + 2); p.quadraticCurveTo(hx + d + 64, y + 30, hx + d, y + 32); p.quadraticCurveTo(hx + d - 64, y + 30, hx + d - 74, y + 2); p.closePath(); }), { fill: '#f07a3c', lw: 8, soft: 8 }); button(S, hx, y - 92, 9, '#f07a3c'); },
+  },
+  p11: { // grumpy biker: bandana, black moustache, leather vest, tattooed-look tee
+    low: 556, w: 80,
+    body(S) { const x = CX + tw(S); part(S, torso(556, 80), { fill: '#e9e4da', inner: (g) => { for (const s of [-1, 1]) { const v = poly([[x + s * 22, 288], [x + s * 34, 420], [x + s * 26, 580], [CX + s * 130, 580], [CX + s * 130, 288]]); g.fillStyle = '#33303c'; g.fill(v); g.strokeStyle = INK; g.lineWidth = 6; g.stroke(v); g.strokeStyle = '#8f8a9c'; g.lineWidth = 2.4; g.setLineDash([7, 6]); g.beginPath(); g.moveTo(x + s * 30, 300); g.lineTo(x + s * 42, 420); g.lineTo(x + s * 34, 550); g.stroke(); g.setLineDash([]); } chin(g, S); wrinkles(556, 80)(g); } }); for (const s of [-1, 1]) button(S, x + s * 48, 392, 7, '#c9cfda'); },
+    hair(S) { hairCap(S, '#c23b3b', [[106, -18], [60, -44], [0, -50], [-60, -44], [-106, -18]], { side: -14, top: 10 }); const { g, hx, hy } = S; g.fillStyle = 'rgba(255,240,220,.9)'; for (const [a, b] of [[-66, -66], [-30, -84], [8, -72], [44, -88], [76, -62]]) { g.beginPath(); g.arc(hx + a, hy + b, 5.5, 0, 7); g.fill(); } }, face(S) { moustache(S, '#26202a', 40); },
+  },
+  p12: { // off-duty nurse: mint scrubs, ponytail, sleep mask pushed up
+    low: 556, w: 62,
+    back(S) { part(S, ell(S.hx + 96, S.hy - 60, 34, 58, 0.5), { fill: '#5a3420', lw: 8, soft: 12 }); },
+    body(S) { const x = CX + tw(S); part(S, torso(556, 62), { fill: '#7fcdb4', inner: (g) => { g.fillStyle = '#6bb9a1'; const k = rr(x + 8, 384, 38, 42, 5); g.fill(k); g.strokeStyle = INK; g.lineWidth = 5; g.stroke(k); chin(g, S); wrinkles(556, 62)(g); } }); part(S, poly([[x - 28, 296], [x, 348], [x + 28, 296]]), { fill: '#fff', lw: 6, soft: 6, inner: chin }); for (const [k, c] of [[16, '#e0503e'], [26, '#2a6fc9']]) part(S, rr(x + k, 370, 6, 30, 2), { fill: c, lw: 3, soft: 3, grain: 0 }); },
+    hair(S) { hairCap(S, '#5a3420', [[106, 6], [88, -38], [44, -64], [0, -70], [-44, -64], [-88, -38], [-106, 6]], { side: 16 }); part(S, rr(S.hx - 78, S.hy - 92, 156, 36, 17), { fill: '#6f5bb8', lw: 7, soft: 8, inner: (g) => { g.strokeStyle = '#fff'; g.lineWidth = 3; for (const s of [-1, 1]) { g.beginPath(); g.arc(S.hx + s * 36, S.hy - 80, 13, 0.3, 2.8); g.stroke(); } } }); }, face(S) { blush(S, 0.5); lashes(S); },
+  },
   p6: { // sleepy man in a striped sweater and beanie
     low: 556, w: 74,
     body(S) { part(S, torso(556, 74), { fill: '#f1e7d2', tex: tex.stripes('#c2443c', 22), inner: (g) => { tex.knit(12, 0.22)(g); chin(g, S); wrinkles(556, 74)(g); } }); },

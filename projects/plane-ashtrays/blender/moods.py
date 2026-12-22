@@ -49,7 +49,7 @@ _bo = _b.data.objects.new('blinds_sun', blinds_sun); _bo.location = (MX + 1.6, 2
 
 #          downs  windows cove   beam   beamcol    ray   read  view  viewtint            night storm amb   sunE  suncol     sun(elev,az)  lavkey rim  office
 MOODS = {
-    'golden': (0.50, 0.90, 0.75, 95, '#ffa24e', 1.25, 0.0, 1.5, (1.25, 0.82, 0.52), 0.0, 0.0, 0.75, 4.6, '#ffc07a', (17, 205), 1.0, 5, 1.0),
+    'golden': (0.50, 0.90, 0.75, 95, '#ffa24e', 1.25, 0.0, 1.5, (1.25, 0.82, 0.52), 0.0, 0.0, 0.75, 6.6, '#ffd3a2', (23, 312), 1.0, 5, 1.0),
     'dawn':   (0.62, 1.10, 0.90, 70, '#ffd49a', 0.85, 0.0, 1.9, (1.10, 0.98, 0.90), 0.0, 0.0, 0.85, 4.2, '#ffe0b0', (24, 160), 1.0, 5, 1.0),
     'night':  (0.045, 0.20, 0.10, 1.6, '#8fb4ff', 0.10, 5.0, 0.35, (0.35, 0.50, 1.10), 1.0, 0.0, 0.3, 0.9, '#a9c4ff', (30, 200), 1.0, 5, 1.0),
     'moon':   (0.05, 0.2, 0.1, 1, '#8fb4ff', 0.1, 4, 0.3, (0.3, 0.5, 1.1), 1.0, 0.0, 0.55, 2.0, '#b4ccff', (28, 25), 1.0, 5, 1.0),
@@ -84,14 +84,17 @@ for n, (t0, t1) in SH.items():
     pe = {'golden': 0.92, 'dawn': 0.96, 'night': 0.55}.get(MOOD_OF[n], 0.9)      # passengers dim with the cabin
     for v in (variants if MODE == 'build' else ()):
         s_ = _m[f'mat_pass_{v}'].node_tree.nodes['EMIT'].inputs['Strength']; s_.default_value = pe; s_.keyframe_insert('default_value', frame=f); _ids.add(_m[f'mat_pass_{v}'].node_tree)
-    g_ = {'golden': 0.28, 'dawn': 0.28, 'moon': 0.05, 'storm': 0.02}.get(MOOD_OF[n], 0.15)      # clouds stop glowing after dark
-    s_ = _m['cumulus'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']; s_.default_value = g_; s_.keyframe_insert('default_value', frame=f); _ids.add(_m['cumulus'].node_tree)
+    g_ = {'moon': 0.0035, 'storm': 0.0025}.get(MOOD_OF[n], 0.011)      # clouds stop glowing after dark
+    s_ = _m['cumulus'].node_tree.nodes['VOL'].inputs['Emission Strength']; s_.default_value = g_; s_.keyframe_insert('default_value', frame=f); _ids.add(_m['cumulus'].node_tree)
+    hz_, wg_, sr_ = {'moon': ('#474f96', 5.0, (0.10, 0.12, 0.30)), 'storm': ('#3d4163', 4.0, (0.09, 0.10, 0.20))}.get(MOOD_OF[n], ('#a9bdf0', 0.10, (1.0, 0.93, 0.90)))
+    for tree_, sock, v in ((_m['cumulus'].node_tree, _m['cumulus'].node_tree.nodes['VOL'].inputs['Emission Color'], hexc(hz_)), (_m['livery2'].node_tree, _m['livery2'].node_tree.nodes['WINGLOW'].inputs[1], wg_), (_m['stratus'].node_tree, _m['stratus'].node_tree.nodes['STRATUS'].inputs[7], (*sr_, 1))):
+        sock.default_value = v; sock.keyframe_insert('default_value', frame=f); _ids.add(tree_)
 _bo.data.energy = 900
 _constant(_ids)
 # lightning over the storm shot
 t15 = SH[15][0]
 flash = _b.data.lights.new('lightning', 'SUN'); flash.color = hexc('#cfd8ff')[:3]; _fo = _b.data.objects.new('lightning', flash); _fo.rotation_euler = (math.radians(50), 0, math.radians(20)); PROPS.objects.link(_fo)
-for t, e in [(0.0, 0), (t15 + 0.55, 9), (t15 + 0.62, 0), (t15 + 0.70, 14), (t15 + 0.86, 0), (t15 + 1.75, 7), (t15 + 1.83, 0)]:
+for t, e in [(0.0, 0), (t15 + 0.55, 6), (t15 + 0.62, 0), (t15 + 0.70, 8), (t15 + 0.86, 0), (t15 + 1.75, 7), (t15 + 1.83, 0)]:
     flash.energy = e; flash.keyframe_insert('energy', frame=F(t))
 # the bolt itself, and driving rain
 from lib import emit_mat as _emat
@@ -108,7 +111,7 @@ me = _b.data.meshes.new('bolt'); q.to_mesh(me); q.free(); me.materials.append(_e
 show(bolt, [(t15 + 0.55, t15 + 0.62), (t15 + 0.70, t15 + 0.90), (t15 + 1.75, t15 + 1.84)])
 q = bmesh.new()
 for _ in range(2600):
-    x_, y_, z_ = SX + 6 + _rr.uniform(-16, 16), _rr.uniform(-31, 6), _rr.uniform(-20, 150); L_, w_ = _rr.uniform(0.5, 1.3), 0.007
+    x_, y_, z_ = SX + 6 + _rr.uniform(-16, 16), _rr.uniform(-22, 8), _rr.uniform(-20, 150); L_, w_ = _rr.uniform(0.5, 1.3), 0.007
     q.faces.new([q.verts.new(v) for v in ((x_ - w_, y_, z_), (x_ + w_, y_, z_), (x_ + w_ + L_ * .22, y_, z_ + L_), (x_ - w_ + L_ * .22, y_, z_ + L_))])
 me = _b.data.meshes.new('rain'); q.to_mesh(me); q.free(); me.materials.append(_emat('rain', '#aebce8', 0.75)); rain = _b.data.objects.new('rain', me); PROPS.objects.link(rain); rain.visible_shadow = rain.visible_diffuse = rain.visible_glossy = False
 rain.location = (0, 0, 0); rain.keyframe_insert('location', frame=F(t15)); rain.location = (-27, 0, -122); rain.keyframe_insert('location', frame=F(SH[15][1]))
