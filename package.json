@@ -1,0 +1,14 @@
+{
+  "name": "experiment-reel-short",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Viral AI short workspace: prompt kits for styles 1-3 and a coded 3D short toolchain (style 4).",
+  "scripts": {
+    "check": "node tools/check-env.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "25.19.0",
+    "three": "0.160.0"
+  }
+}

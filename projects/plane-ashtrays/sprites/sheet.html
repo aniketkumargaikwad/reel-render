@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><style>@font-face{font-family:Poppins;src:url(/coded-short/assets/fonts/Poppins-ExtraBold.ttf);font-weight:800}</style>
+<canvas id="c" width="1024" height="1536"></canvas><canvas id="o"></canvas><script type="module">
+import { draw } from './draw.js';
+window.sheet = (items, cols, w, bg) => { const h = w * 1.5, o = document.getElementById('o'); o.width = cols * w; o.height = Math.ceil(items.length / cols) * h; const q = o.getContext('2d');
+  items.forEach(([kind, pose, t, crop], i) => { const x = (i % cols) * w, y = Math.floor(i / cols) * h; q.fillStyle = bg[i % bg.length]; q.fillRect(x, y, w, h); const g = document.getElementById('c').getContext('2d'); draw(g, kind, pose, t || 1); const [a, b, c] = crop || [0, 0, 1]; q.drawImage(g.canvas, a * 1024, b * 1536, 1024 * c, 1536 * c, x, y, w, h); });
+  return o.toDataURL('image/png').split(',')[1]; };
+window.ready = document.fonts.load('800 60px Poppins').then(() => true);
+</script>

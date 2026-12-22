@@ -1,0 +1,89 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,88,&H00FFFFFF,&H00FFFFFF,&H00221D1D,&H64000000,-1,0,0,0,100,100,0,0,1,7,4,5,65,120,0,1
+Style: Label,Poppins,58,&H00FFFFFF,&H00FFFFFF,&HC8221D1D,&H00000000,-1,0,0,0,100,100,2,0,3,18,0,5,65,120,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:00.86,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Nobody tells you
+Dialogue: 1,0:00:00.86,0:00:01.94,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}plane bathrooms need
+Dialogue: 1,0:00:01.94,0:00:03.44,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}ashtrays.
+Dialogue: 1,0:00:03.44,0:00:04.14,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Smoking's banned
+Dialogue: 1,0:00:04.14,0:00:05.51,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}since 2000.
+Dialogue: 1,0:00:05.70,0:00:06.34,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Blame guys like
+Dialogue: 1,0:00:06.34,0:00:06.92,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Hank,
+Dialogue: 1,0:00:06.92,0:00:07.83,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}row 23.
+Dialogue: 1,0:00:08.38,0:00:08.90,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}The second the
+Dialogue: 1,0:00:08.90,0:00:09.72,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}seatbelt sign goes
+Dialogue: 1,0:00:09.72,0:00:10.26,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}off,
+Dialogue: 1,0:00:10.26,0:00:10.60,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}he's in the
+Dialogue: 1,0:00:10.60,0:00:11.34,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}bathroom with the
+Dialogue: 1,0:00:11.34,0:00:12.14,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}door locked,
+Dialogue: 1,0:00:12.14,0:00:12.42,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}and he lights
+Dialogue: 1,0:00:12.42,0:00:13.19,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}up anyway.
+Dialogue: 1,0:00:13.78,0:00:14.73,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Then somebody knocks.
+Dialogue: 1,0:00:15.40,0:00:16.34,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Panic.
+Dialogue: 1,0:00:16.34,0:00:16.58,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Where do you
+Dialogue: 1,0:00:16.58,0:00:17.10,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}hide a lit
+Dialogue: 1,0:00:17.10,0:00:18.68,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}cigarette at 35,000
+Dialogue: 1,0:00:18.68,0:00:19.27,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}feet?
+Dialogue: 1,0:00:19.72,0:00:20.86,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}The trash bin.
+Dialogue: 1,0:00:20.86,0:00:21.50,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Full of paper
+Dialogue: 1,0:00:21.50,0:00:22.17,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}towels.
+Dialogue: 1,0:00:22.76,0:00:23.80,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Ten minutes later,
+Dialogue: 1,0:00:23.80,0:00:24.26,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}the bin's on
+Dialogue: 1,0:00:24.26,0:00:24.93,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}fire.
+Dialogue: 1,0:00:25.30,0:00:25.98,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}The crew empties
+Dialogue: 1,0:00:25.98,0:00:26.78,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}two extinguishers
+Dialogue: 1,0:00:26.78,0:00:27.54,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}while Hank acts
+Dialogue: 1,0:00:27.54,0:00:28.25,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}surprised.
+Dialogue: 1,0:00:28.82,0:00:29.46,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Bin fires like
+Dialogue: 1,0:00:29.46,0:00:30.02,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}this have brought
+Dialogue: 1,0:00:30.02,0:00:31.05,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}planes down before.
+Dialogue: 1,0:00:31.52,0:00:32.32,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}So the rules
+Dialogue: 1,0:00:32.32,0:00:33.13,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}get tougher.
+Dialogue: 1,0:00:33.60,0:00:34.70,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Bigger signs.
+Dialogue: 1,0:00:34.70,0:00:35.80,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Smoke detectors.
+Dialogue: 1,0:00:35.80,0:00:36.96,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}A $2,000 fine
+Dialogue: 1,0:00:36.96,0:00:37.80,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}just for touching
+Dialogue: 1,0:00:37.80,0:00:38.41,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}one.
+Dialogue: 1,0:00:38.84,0:00:40.26,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Hank smokes anyway.
+Dialogue: 1,0:00:40.26,0:00:41.12,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}There's always a
+Dialogue: 1,0:00:41.12,0:00:41.67,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Hank.
+Dialogue: 1,0:00:42.34,0:00:43.08,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Then a quiet
+Dialogue: 1,0:00:43.08,0:00:44.04,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}engineer,
+Dialogue: 1,0:00:44.04,0:00:44.48,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Dot,
+Dialogue: 1,0:00:44.48,0:00:44.98,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}says the crazy
+Dialogue: 1,0:00:44.98,0:00:45.75,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}part.
+Dialogue: 1,0:00:46.04,0:00:47.00,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Put an ashtray
+Dialogue: 1,0:00:47.00,0:00:48.43,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}in every bathroom.
+Dialogue: 1,0:00:48.86,0:00:50.06,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}An ashtray.
+Dialogue: 1,0:00:50.06,0:00:50.58,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}On a plane
+Dialogue: 1,0:00:50.58,0:00:52.01,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}where smoking's illegal.
+Dialogue: 1,0:00:52.66,0:00:53.14,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}Because Hank's going
+Dialogue: 1,0:00:53.14,0:00:53.72,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}to smoke no
+Dialogue: 1,0:00:53.72,0:00:54.59,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}matter what,
+Dialogue: 1,0:00:54.64,0:00:54.98,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}and you'd rather
+Dialogue: 1,0:00:54.98,0:00:55.62,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}he drops it
+Dialogue: 1,0:00:55.62,0:00:56.02,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}in a metal
+Dialogue: 1,0:00:56.02,0:00:56.84,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}box than a
+Dialogue: 1,0:00:56.84,0:00:57.34,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}bin full of
+Dialogue: 1,0:00:57.34,0:00:57.89,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}paper.
+Dialogue: 1,0:00:58.24,0:00:58.72,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}So the law
+Dialogue: 1,0:00:58.72,0:00:59.98,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}still says every
+Dialogue: 1,0:00:59.98,0:01:00.80,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}plane bathroom needs
+Dialogue: 1,0:01:00.80,0:01:01.45,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}one.
+Dialogue: 1,0:01:01.70,0:01:02.34,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}The ashtray's not
+Dialogue: 1,0:01:02.34,0:01:03.34,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}for Hank.
+Dialogue: 1,0:01:03.34,0:01:03.84,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}It's for everyone
+Dialogue: 1,0:01:03.84,0:01:04.38,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}else on the
+Dialogue: 1,0:01:04.38,0:01:04.91,Cap,,0,0,0,,{\pos(512,1190)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}plane.
+Dialogue: 2,0:00:17.37,0:00:19.57,Label,,0,0,0,,{\pos(512,380)\fad(120,150)\fscx80\fscy80\t(0,120,\fscx100\fscy100)}35,000 FT
+Dialogue: 2,0:00:22.71,0:00:24.36,Label,,0,0,0,,{\pos(512,380)\fad(120,150)\fscx80\fscy80\t(0,120,\fscx100\fscy100)}10 MINUTES LATER

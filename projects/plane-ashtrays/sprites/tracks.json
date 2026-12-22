@@ -1,0 +1,1533 @@
+[
+{
+"id": "pass_p1",
+"kind": "p1",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "serious",
+"pupil": [
+7,
+6
+],
+"tilt": 0,
+"squash": 1,
+"seated": true,
+"armR": [
+0.75,
+2.0
+],
+"handR": "phone",
+"armL": [
+0.4,
+1.4
+]
+}
+],
+[
+37,
+{
+"pupil": [
+9,
+9
+],
+"tilt": 0.02
+}
+],
+[
+61,
+{
+"expr": "confused",
+"pupil": [
+7,
+2
+]
+}
+],
+[
+91,
+{
+"expr": "serious",
+"pupil": [
+7,
+6
+],
+"tilt": 0,
+"squash": 1,
+"seated": true,
+"armR": [
+0.75,
+2.0
+],
+"handR": "phone",
+"armL": [
+0.4,
+1.4
+]
+}
+]
+],
+"still": false,
+"hash": "2cbb15e5f147"
+},
+{
+"id": "pass_p2",
+"kind": "p2",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "happy",
+"pupil": [
+-3,
+2
+],
+"tilt": -0.02,
+"squash": 1,
+"seated": true,
+"armL": [
+0.65,
+1.9
+],
+"armR": [
+0.65,
+1.9
+],
+"handR": "cup"
+}
+],
+[
+43,
+{
+"expr": "calm",
+"armR": [
+0.75,
+2.25
+],
+"tilt": 0.03,
+"pupil": [
+-9,
+0
+]
+}
+],
+[
+91,
+{
+"expr": "happy",
+"pupil": [
+-3,
+2
+],
+"tilt": -0.02,
+"squash": 1,
+"seated": true,
+"armL": [
+0.65,
+1.9
+],
+"armR": [
+0.65,
+1.9
+],
+"handR": "cup"
+}
+]
+],
+"still": false,
+"hash": "cf109ed1f6e0"
+},
+{
+"id": "pass_p3",
+"kind": "p3",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "happy",
+"pupil": [
+-12,
+-3
+],
+"tilt": 0.03,
+"squash": 1,
+"seated": true,
+"armR": [
+2.2,
+0.5
+],
+"handR": "point"
+}
+],
+[
+28,
+{
+"armR": [
+2.4,
+0.3
+]
+}
+],
+[
+55,
+{
+"pupil": [
+10,
+0
+],
+"armR": [
+2.1,
+0.6
+],
+"tilt": -0.03
+}
+],
+[
+91,
+{
+"expr": "happy",
+"pupil": [
+-12,
+-3
+],
+"tilt": 0.03,
+"squash": 1,
+"seated": true,
+"armR": [
+2.2,
+0.5
+],
+"handR": "point"
+}
+]
+],
+"still": false,
+"hash": "76314eb3b7c1"
+},
+{
+"id": "pass_p4",
+"kind": "p4",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "relaxed",
+"pupil": [
+0,
+0
+],
+"tilt": -0.07,
+"squash": 1,
+"seated": true
+}
+],
+[
+12,
+{
+"tilt": 0.05
+}
+],
+[
+23,
+{
+"tilt": -0.07
+}
+],
+[
+35,
+{
+"tilt": 0.05
+}
+],
+[
+46,
+{
+"tilt": -0.07
+}
+],
+[
+57,
+{
+"tilt": 0.05
+}
+],
+[
+69,
+{
+"tilt": -0.07
+}
+],
+[
+80,
+{
+"tilt": 0.05
+}
+],
+[
+91,
+{
+"expr": "relaxed",
+"pupil": [
+0,
+0
+],
+"tilt": -0.07,
+"squash": 1,
+"seated": true
+}
+]
+],
+"still": false,
+"hash": "0a69a08c3412"
+},
+{
+"id": "pass_p5",
+"kind": "p5",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "calm",
+"pupil": [
+-6,
+9
+],
+"tilt": 0,
+"squash": 1,
+"seated": true,
+"armL": [
+0.5,
+1.7
+],
+"armR": [
+0.5,
+1.7
+],
+"handL": "book"
+}
+],
+[
+49,
+{
+"pupil": [
+6,
+9
+]
+}
+],
+[
+67,
+{
+"expr": "amused"
+}
+],
+[
+91,
+{
+"expr": "calm",
+"pupil": [
+-6,
+9
+],
+"tilt": 0,
+"squash": 1,
+"seated": true,
+"armL": [
+0.5,
+1.7
+],
+"armR": [
+0.5,
+1.7
+],
+"handL": "book"
+}
+]
+],
+"still": false,
+"hash": "31fe16c74742"
+},
+{
+"id": "pass_p6",
+"kind": "p6",
+"f0": 1,
+"f1": 90,
+"keys": [
+[
+1,
+{
+"light": "cabin",
+"expr": "sleep",
+"pupil": [
+0,
+0
+],
+"tilt": 0.05,
+"squash": 1.0,
+"seated": true,
+"armL": [
+0.35,
+1.3
+],
+"armR": [
+0.35,
+1.3
+]
+}
+],
+[
+46,
+{
+"tilt": 0.11,
+"squash": 1.02
+}
+],
+[
+91,
+{
+"expr": "sleep",
+"pupil": [
+0,
+0
+],
+"tilt": 0.05,
+"squash": 1.0,
+"seated": true,
+"armL": [
+0.35,
+1.3
+],
+"armR": [
+0.35,
+1.3
+]
+}
+]
+],
+"still": false,
+"hash": "88501944ac65"
+},
+{
+"id": "hank_s01",
+"kind": "hank",
+"f0": 1,
+"f1": 100,
+"keys": [
+[
+1,
+{
+"light": "lav",
+"expr": "smug",
+"pupil": [
+0,
+2
+],
+"armL": [
+0.35,
+0.3
+],
+"armR": [
+0.5,
+0.5
+]
+}
+],
+[
+17,
+{
+"expr": "sideeye",
+"pupil": [
+13,
+5
+]
+}
+],
+[
+55,
+{
+"expr": "sideeye",
+"pupil": [
+15,
+6
+]
+}
+],
+[
+64,
+{
+"expr": "shock",
+"pupil": [
+12,
+6
+],
+"tilt": -0.05,
+"squash": 1.04
+}
+],
+[
+77,
+{
+"expr": "confused",
+"squash": 1.0
+}
+]
+],
+"still": false,
+"hash": "10fb89f6c121"
+},
+{
+"id": "hank_s03",
+"kind": "hank",
+"f0": 169,
+"f1": 248,
+"keys": [
+[
+169,
+{
+"light": "sunset",
+"seated": true,
+"expr": "smug",
+"pupil": [
+-6,
+4
+],
+"armL": [
+0.8,
+1.9
+],
+"handL": "cigarette",
+"armR": [
+0.3,
+0.6
+]
+}
+],
+[
+197,
+{
+"expr": "proud"
+}
+],
+[
+209,
+{
+"expr": "smug",
+"armL": [
+1.0,
+2.0
+]
+}
+]
+],
+"still": false,
+"hash": "9a1717ff6b8c"
+},
+{
+"id": "hank_s04",
+"kind": "hank",
+"f0": 249,
+"f1": 305,
+"keys": [
+[
+249,
+{
+"light": "sunset",
+"seated": true,
+"expr": "smug",
+"pupil": [
+10,
+-14
+],
+"armL": [
+0.8,
+1.9
+],
+"handL": "cigarette"
+}
+],
+[
+293,
+{
+"expr": "proud",
+"pupil": [
+12,
+-16
+]
+}
+]
+],
+"still": false,
+"hash": "3ffbf0a4fa76"
+},
+{
+"id": "hank_s05",
+"kind": "hank",
+"f0": 306,
+"f1": 333,
+"keys": [
+[
+306,
+{
+"light": "sunset",
+"expr": "sideeye",
+"pupil": [
+-12,
+0
+],
+"legL": [
+0.5,
+-0.6
+],
+"legR": [
+-0.1,
+0.5
+]
+}
+],
+[
+312,
+{
+"legL": [
+-0.1,
+0.5
+],
+"legR": [
+0.5,
+-0.6
+]
+}
+],
+[
+319,
+{
+"legL": [
+0.5,
+-0.6
+],
+"legR": [
+-0.1,
+0.5
+]
+}
+],
+[
+326,
+{
+"legL": [
+-0.1,
+0.5
+],
+"legR": [
+0.5,
+-0.6
+]
+}
+],
+[
+330,
+{
+"expr": "determined",
+"tilt": 0.12,
+"armL": [
+0.9,
+0.4
+],
+"armR": [
+0.7,
+0.4
+]
+}
+]
+],
+"still": false,
+"hash": "850ee5fec89b"
+},
+{
+"id": "hank_s06",
+"kind": "hank",
+"f0": 362,
+"f1": 410,
+"keys": [
+[
+362,
+{
+"light": "lav",
+"expr": "smug",
+"armR": [
+0.3,
+0.2
+],
+"armL": [
+0.3,
+0.2
+]
+}
+],
+[
+362,
+{
+"armR": [
+1.0,
+1.7
+],
+"handR": "lighter",
+"flame": 0
+}
+],
+[
+369,
+{
+"flame": 1.0
+}
+],
+[
+383,
+{
+"expr": "relaxed",
+"smoke": 1.0,
+"flame": 0,
+"handR": null,
+"armR": [
+0.4,
+0.3
+]
+}
+]
+],
+"still": false,
+"hash": "62224dd5300b"
+},
+{
+"id": "hank_s07",
+"kind": "hank",
+"f0": 411,
+"f1": 459,
+"keys": [
+[
+411,
+{
+"light": "lav",
+"expr": "relaxed",
+"smoke": 1.0
+}
+],
+[
+424,
+{
+"expr": "shock",
+"sweat": 0.6,
+"squash": 1.04
+}
+],
+[
+438,
+{
+"expr": "panic",
+"sweat": 1.0,
+"squash": 1.0
+}
+]
+],
+"still": false,
+"hash": "37a7f5617dfa"
+},
+{
+"id": "hank_s08",
+"kind": "hank",
+"f0": 460,
+"f1": 520,
+"keys": [
+[
+460,
+{
+"light": "lav",
+"expr": "panic",
+"sweat": 1.0,
+"smoke": 1.0,
+"armL": [
+2.4,
+0.5
+],
+"armR": [
+2.6,
+0.3
+]
+}
+],
+[
+468,
+{
+"armL": [
+1.6,
+0.9
+],
+"armR": [
+2.7,
+0.2
+],
+"tilt": -0.08
+}
+],
+[
+477,
+{
+"armL": [
+2.6,
+0.3
+],
+"armR": [
+1.5,
+1.0
+],
+"tilt": 0.08
+}
+],
+[
+485,
+{
+"armL": [
+1.6,
+0.9
+],
+"armR": [
+2.7,
+0.2
+],
+"tilt": -0.08
+}
+],
+[
+494,
+{
+"armL": [
+2.6,
+0.3
+],
+"armR": [
+1.5,
+1.0
+],
+"tilt": 0.08
+}
+],
+[
+502,
+{
+"armL": [
+1.6,
+0.9
+],
+"armR": [
+2.7,
+0.2
+],
+"tilt": -0.08
+}
+],
+[
+510,
+{
+"armL": [
+2.6,
+0.3
+],
+"armR": [
+1.5,
+1.0
+],
+"tilt": 0.08
+}
+],
+[
+519,
+{
+"armL": [
+1.6,
+0.9
+],
+"armR": [
+2.7,
+0.2
+],
+"tilt": -0.08
+}
+],
+[
+527,
+{
+"armL": [
+2.6,
+0.3
+],
+"armR": [
+1.5,
+1.0
+],
+"tilt": 0.08
+}
+]
+],
+"still": false,
+"hash": "1ee7f160d468"
+},
+{
+"id": "fx_smoke12",
+"kind": "smokefx",
+"f0": 681,
+"f1": 800,
+"keys": [
+[
+681,
+{
+"light": "fire",
+"k": 0.2
+}
+],
+[
+729,
+{
+"k": 0.7
+}
+],
+[
+801,
+{
+"k": 1.0
+}
+]
+],
+"still": false,
+"hash": "2bed4aba6cf7"
+},
+{
+"id": "fx_fire12",
+"kind": "flames",
+"f0": 726,
+"f1": 779,
+"keys": [
+[
+726,
+{
+"light": "fire",
+"k": 0.15
+}
+],
+[
+739,
+{
+"k": 1.0
+}
+],
+[
+771,
+{
+"k": 1.0
+}
+],
+[
+780,
+{
+"k": 0.1
+}
+]
+],
+"still": false,
+"hash": "76ea2f5f1162"
+},
+{
+"id": "fx_fire29",
+"kind": "flames",
+"f0": 1707,
+"f1": 1744,
+"keys": [
+[
+1707,
+{
+"light": "fire",
+"k": 0.1
+}
+],
+[
+1745,
+{
+"k": 0.6
+}
+]
+],
+"still": false,
+"hash": "f0fc73b2a4a0"
+},
+{
+"id": "att_s13",
+"kind": "attendant",
+"f0": 757,
+"f1": 800,
+"keys": [
+[
+757,
+{
+"light": "fire",
+"expr": "determined",
+"armR": [
+1.25,
+0.2
+],
+"handR": "extinguisher",
+"armL": [
+1.0,
+0.5
+]
+}
+],
+[
+780,
+{
+"expr": "angry"
+}
+]
+],
+"still": false,
+"hash": "a9afa3416854"
+},
+{
+"id": "fx_spray13",
+"kind": "spray",
+"f0": 766,
+"f1": 800,
+"keys": [
+[
+766,
+{
+"light": "fire",
+"k": 0.3
+}
+],
+[
+779,
+{
+"k": 1.0
+}
+]
+],
+"still": false,
+"hash": "4b2a5171ccce"
+},
+{
+"id": "hank_s14",
+"kind": "hank",
+"f0": 801,
+"f1": 862,
+"keys": [
+[
+801,
+{
+"light": "night",
+"seated": true,
+"expr": "innocent",
+"notes": 1.0,
+"pupil": [
+0,
+-10
+]
+}
+],
+[
+827,
+{
+"expr": "shock",
+"notes": 0.0,
+"pupil": [
+0,
+0
+],
+"armL": [
+1.2,
+1.6
+],
+"armR": [
+1.2,
+1.6
+]
+}
+]
+],
+"still": false,
+"hash": "9993252d8e56"
+},
+{
+"id": "eng2_s16",
+"kind": "eng2",
+"f0": 944,
+"f1": 1005,
+"keys": [
+[
+944,
+{
+"light": "office",
+"expr": "angry",
+"armR": [
+2.4,
+0.3
+],
+"handR": "fist",
+"armL": [
+0.4,
+0.3
+]
+}
+],
+[
+977,
+{
+"armR": [
+1.2,
+0.5
+],
+"anger": 1.0
+}
+]
+],
+"still": false,
+"hash": "2f0f20ae77a2"
+},
+{
+"id": "eng1_s16",
+"kind": "eng1",
+"f0": 944,
+"f1": 1005,
+"keys": [
+[
+944,
+{
+"light": "office",
+"expr": "serious",
+"crossed": true
+}
+]
+],
+"still": false,
+"hash": "2b37a4b75266"
+},
+{
+"id": "hank_s20",
+"kind": "hank",
+"f0": 1163,
+"f1": 1205,
+"keys": [
+[
+1163,
+{
+"light": "lav",
+"expr": "relaxed",
+"smoke": 1.0,
+"pupil": [
+6,
+-6
+]
+}
+],
+[
+1175,
+{
+"expr": "smug",
+"cough": 0.8
+}
+]
+],
+"still": false,
+"hash": "12e17e144b86"
+},
+{
+"id": "hank_s21",
+"kind": "hank",
+"f0": 1206,
+"f1": 1267,
+"keys": [
+[
+1206,
+{
+"light": "sunset",
+"seated": true,
+"expr": "sideeye",
+"pupil": [
+16,
+2
+],
+"smoke": 0.0
+}
+],
+[
+1235,
+{
+"expr": "smug",
+"pupil": [
+16,
+2
+]
+}
+]
+],
+"still": false,
+"hash": "01b7ee288cec"
+},
+{
+"id": "eng1_s22",
+"kind": "eng1",
+"f0": 1268,
+"f1": 1378,
+"keys": [
+[
+1268,
+{
+"light": "office",
+"expr": "yelling",
+"armL": [
+2.2,
+0.4
+],
+"armR": [
+1.4,
+0.8
+],
+"anger": 0.8
+}
+],
+[
+1286,
+{
+"armL": [
+1.4,
+0.8
+],
+"armR": [
+2.3,
+0.4
+]
+}
+],
+[
+1304,
+{
+"armL": [
+2.3,
+0.3
+],
+"armR": [
+1.3,
+0.9
+]
+}
+],
+[
+1322,
+{
+"expr": "confused",
+"anger": 0.0,
+"armL": [
+0.4,
+0.3
+],
+"armR": [
+0.4,
+0.3
+]
+}
+]
+],
+"still": false,
+"hash": "33a862800b76"
+},
+{
+"id": "eng2_s22",
+"kind": "eng2",
+"f0": 1268,
+"f1": 1378,
+"keys": [
+[
+1268,
+{
+"light": "office",
+"expr": "angry",
+"armR": [
+2.4,
+0.3
+],
+"handR": "point",
+"anger": 1.0
+}
+],
+[
+1295,
+{
+"armR": [
+1.6,
+0.4
+]
+}
+],
+[
+1322,
+{
+"expr": "confused",
+"anger": 0.0,
+"armR": [
+0.4,
+0.3
+],
+"handR": null
+}
+]
+],
+"still": false,
+"hash": "a3366184bfff"
+},
+{
+"id": "eng3_s22",
+"kind": "eng3",
+"f0": 1268,
+"f1": 1378,
+"keys": [
+[
+1268,
+{
+"light": "office",
+"expr": "yelling",
+"armL": [
+2.0,
+0.6
+],
+"armR": [
+2.0,
+0.6
+]
+}
+],
+[
+1322,
+{
+"expr": "confused",
+"armL": [
+0.4,
+0.3
+],
+"armR": [
+0.4,
+0.3
+]
+}
+]
+],
+"still": false,
+"hash": "caae563decbb"
+},
+{
+"id": "dot_s22",
+"kind": "dot",
+"f0": 1268,
+"f1": 1499,
+"keys": [
+[
+1268,
+{
+"light": "office",
+"expr": "calm",
+"armL": [
+0.3,
+0.3
+],
+"armR": [
+0.3,
+0.3
+]
+}
+],
+[
+1335,
+{
+"armR": [
+2.7,
+0.1
+],
+"expr": "calm"
+}
+],
+[
+1385,
+{
+"armR": [
+1.3,
+1.0
+],
+"handR": "ashtray"
+}
+],
+[
+1392,
+{
+"armR": [
+1.2,
+0.6
+],
+"handR": null,
+"expr": "amused"
+}
+]
+],
+"still": false,
+"hash": "53ad2ebc85ca"
+},
+{
+"id": "eng1_s25",
+"kind": "eng1",
+"f0": 1464,
+"f1": 1499,
+"keys": [
+[
+1464,
+{
+"light": "office",
+"expr": "shock",
+"sweat": 0.8,
+"armL": [
+0.6,
+1.4
+],
+"armR": [
+0.6,
+1.4
+]
+}
+]
+],
+"still": false,
+"hash": "90f79558baef"
+},
+{
+"id": "eng3_s25",
+"kind": "eng3",
+"f0": 1464,
+"f1": 1499,
+"keys": [
+[
+1464,
+{
+"light": "office",
+"expr": "shock",
+"pupil": [
+10,
+0
+]
+}
+]
+],
+"still": false,
+"hash": "9c6d9d1161a7"
+},
+{
+"id": "hank_s27",
+"kind": "hank",
+"f0": 1578,
+"f1": 1636,
+"keys": [
+[
+1578,
+{
+"light": "lav",
+"expr": "sideeye",
+"armR": [
+1.0,
+1.7
+],
+"handR": "lighter",
+"pupil": [
+14,
+0
+]
+}
+],
+[
+1591,
+{
+"flame": 1.0
+}
+],
+[
+1606,
+{
+"smoke": 1.0,
+"flame": 0,
+"handR": null,
+"armR": [
+0.4,
+0.3
+],
+"expr": "relaxed"
+}
+]
+],
+"still": false,
+"hash": "5236dcd310d4"
+},
+{
+"id": "hank_s31",
+"kind": "hank",
+"f0": 1849,
+"f1": 1897,
+"keys": [
+[
+1849,
+{
+"light": "day",
+"seated": true,
+"expr": "sideeye",
+"pupil": [
+16,
+2
+]
+}
+],
+[
+1880,
+{
+"expr": "deflated"
+}
+]
+],
+"still": false,
+"hash": "f4bde03707d4"
+},
+{
+"id": "hank_s32",
+"kind": "hank",
+"f0": 1898,
+"f1": 1968,
+"keys": [
+[
+1898,
+{
+"light": "day",
+"seated": true,
+"expr": "deflated"
+}
+]
+],
+"still": false,
+"hash": "f79b8554deb8"
+}
+]

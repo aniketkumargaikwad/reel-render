@@ -1,0 +1,61 @@
+name: render
+# Renders film frames with Blender Cycles on several machines at once. Start it by hand:
+#   gh workflow run render.yml -f frames=1-305 -f shards=10 -f pct=67 -f samples=40
+on:
+  workflow_dispatch:
+    inputs:
+      frames: { description: 'Range (1-305) or list (80,130,205)', required: true, default: '80,130,205,280' }
+      shards: { description: 'Machines to split a range over (max 20)', default: '4' }
+      pct: { description: 'Size in percent of 1080x1920', default: '50' }
+      samples: { description: 'Cycles samples', default: '24' }
+permissions: { contents: read }
+concurrency: { group: render, cancel-in-progress: false }
+env: { BLENDER: blender-5.3.1-linux-x64, BLENDER_SHA: 32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs: { matrix: '${{ steps.split.outputs.matrix }}' }
+    steps:
+      - id: split
+        env: { FRAMES: '${{ inputs.frames }}', SHARDS: '${{ inputs.shards }}' }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          spec, n = os.environ['FRAMES'], max(1, min(20, int(os.environ['SHARDS'])))
+          assert re.fullmatch(r'[0-9,\-]+', spec)
+          fr = [f for part in spec.split(',') for f in range(int(part.split('-')[0]), int(part.split('-')[-1]) + 1)]
+          size = -(-len(fr) // n)
+          print('matrix=' + json.dumps([','.join(map(str, fr[i:i + size])) for i in range(0, len(fr), size)]))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { frames: '${{ fromJson(needs.plan.outputs.matrix) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: cache
+        uses: actions/cache@v4
+        with: { path: ~/blender.tar.xz, key: '${{ env.BLENDER }}' }
+      - name: Blender and system libraries
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1) > /tmp/apt.log 2>&1 &
+          [ -f ~/blender.tar.xz ] || curl -fsSL -o ~/blender.tar.xz "https://download.blender.org/release/Blender5.3/$BLENDER.tar.xz"
+          echo "$BLENDER_SHA  $HOME/blender.tar.xz" | sha256sum -c -
+          mkdir -p ~/b && tar -xf ~/blender.tar.xz -C ~/b --strip-components=1
+          wait
+      - run: npm ci --ignore-scripts
+      - name: Draw the characters these frames need
+        run: node projects/plane-ashtrays/sprites/render.mjs --frames "${{ matrix.frames }}"
+      - name: Render
+        working-directory: projects/plane-ashtrays/blender
+        run: |
+          nproc; ~/b/blender -b film.blend -P render_film.py -- list "${{ matrix.frames }}" "${{ inputs.pct }}" "${{ inputs.samples }}" cloud 2>&1 | tee /tmp/r.log | grep -E "^FRAME|Error|Traceback|unable" || true
+          test "$(ls ../cloud | wc -l)" -eq "$(echo '${{ matrix.frames }}' | tr ',' '\n' | wc -l)" || { tail -40 /tmp/r.log; exit 1; }
+      - id: name
+        run: echo "n=$(echo '${{ matrix.frames }}' | cut -d, -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'frames-${{ steps.name.outputs.n }}', path: projects/plane-ashtrays/cloud, retention-days: 1, compression-level: 0 }
